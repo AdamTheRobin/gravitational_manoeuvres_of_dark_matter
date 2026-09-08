@@ -1,0 +1,3329 @@
+{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 30808, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 30953, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 31478, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 30838, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 126, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 3353, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 1000000
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 2, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 31182, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 1000, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 30976, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 17, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 446, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 425, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 431, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 450, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.7001400420140049, 
+        0.7001400420140049, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005, 
+        0.0700140042014005
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 419, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 462, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 2598, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 800000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 2, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 100, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 136, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 17970
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 25925, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 800000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 25, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1565, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 18470
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1678, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 24020
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1388, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 12480
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1487, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 16150
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 4172, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 4, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1345, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 11400
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 4215, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 4, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 2889, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 57610
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 2, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 3471, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 78310
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 3, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1334, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 11100
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1414, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 13600
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1354, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 11960
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -50000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1317, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10290
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 3999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 3, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 60
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 30
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 50
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 20
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1400, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 25240
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1637, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 40510
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1732, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 48210
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1444, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 28850
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1247, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 16180
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1252, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 16490
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1228, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 13720
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1541, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 33740
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 20
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 90
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1044, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 3450
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1314, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 19280
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1522, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 33130
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 50
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1018, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 1290
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1280, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 17790
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1002, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 70
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1005, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 780
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 60
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 2599, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 2, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1154, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 100, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 16137, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 1000000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 16, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 100.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 150240, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000.0
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 149, 
+    "step_count" = 100000, 
+    "run_length" = 10000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1032, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 2112.0
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "step_count" = 1000000, 
+    "run_length" = 1000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1481, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 31853.0
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "step_count" = 1000000, 
+    "run_length" = 1000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 16013, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 1000000.0
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 15, 
+    "step_count" = 1000000, 
+    "run_length" = 1000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1181, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000.0
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 1, 
+    "step_count" = 10000, 
+    "run_length" = 10000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 150852, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 10000000.0
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 150, 
+    "step_count" = 10000000, 
+    "run_length" = 10000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 2442, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 93148.0
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 2, 
+    "step_count" = 10000000, 
+    "run_length" = 10000000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1.0, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 8171, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 450000.0
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 8, 
+    "step_count" = 450000.0, 
+    "run_length" = 450000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 0.1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 8154, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 449999.9999670322
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 8, 
+    "step_count" = 4500000.0, 
+    "run_length" = 450000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        50000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 3118, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 133027
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 3, 
+    "step_count" = 900000.0, 
+    "run_length" = 900000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 0.1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        50000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 15474, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 899999.9998622584
+    }, 
+    "track_trajectory" = false, 
+    "numberOfDataExport" = 15, 
+    "step_count" = 9000000.0, 
+    "run_length" = 900000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 1, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        50000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 1215, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 14197
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "step_count" = 900000.0, 
+    "run_length" = 900000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 8219, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 450000
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 8, 
+    "step_count" = 45000.0, 
+    "run_length" = 450000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}{
+    "particle_size" = 1000, 
+    "step" = 10, 
+    "initial_velocity" = 100000.0, 
+    "star_velocity" = [
+        100000.0, 
+        0, 
+        0
+    ], 
+    "initial_star_position" = [
+        -45000000000.0, 
+        0, 
+        0
+    ], 
+    "initial_spawner_mode" = "random_outside", 
+    "box_size" = [
+        100000000000.0, 
+        10000000000.0, 
+        10000000000.0
+    ], 
+    "box_distribution" = [
+        "uniform", 
+        "uniform"
+    ], 
+    "fig_counter" = 0, 
+    "star_mass" = 1.989e+30, 
+    "star_radius" = 696340000, 
+    "star_density" = 0, 
+    "potential_mode" = true, 
+    "latest_particle_index" = 999, 
+    "potential_type" = "uniform_sphere_body", 
+    "run" = {
+        "TIME" = 100
+    }, 
+    "track_trajectory" = true, 
+    "numberOfDataExport" = 1, 
+    "step_count" = 45000.0, 
+    "run_length" = 450000.0, 
+    "length_probability" = [
+        0.23809523809523808, 
+        0.23809523809523808, 
+        0.023809523809523808, 
+        0.023809523809523808, 
+        0.23809523809523808, 
+        0.23809523809523808
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "size": 1000000000,
+    "boxSize": 96930220.40816326,
+    "frameVelocity": 200.0,
+    "mass": 2.0249037999999998e+30,
+    "radius": 5668.599999999999,
+    "startTime": "2026-04-19 10:09:05.733141",
+    "endTime": "2026-04-19 10:31:56.195218",
+    "distributionVelocity": 50,
+    "crossing_fraction": 2.390000000000001e-06,
+    "straight_line_fraction": 1.9999999999999997e-09,
+    "stellarType": {
+        "mass": 2.0249037999999998e+30,
+        "radius": 5668.599999999999,
+        "name": "https://iopscience.iop.org/article/10.3847/1538-4357/aa6af8/pdf"
+    },
+    "v_max": 1000,
+    "v_step": 20
+}

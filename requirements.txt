@@ -1,0 +1,14 @@
+matplotlib
+numpy
+psutil
+windrose
+pandas
+scipy
+ipython
+seaborn
+inflect
+babel
+manim
+sympy
+mpmath
+dill

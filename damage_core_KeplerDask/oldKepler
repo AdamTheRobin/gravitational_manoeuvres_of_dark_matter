@@ -1,0 +1,667 @@
+
+import numpy as np
+
+def kepler_crossingsOld(r, v, mu=1.0, L=1.0, newton_steps=1000):
+    """
+    Vrátí všechny průsečíky hyperbolické dráhy (včetně obou větví H<0,H>0)
+    se 6 stěnami boxu ±L. Neprovádí žádnou filtraci výsledků.
+
+    Parametry
+    ----------
+    r, v : ndarray (N,3)
+        Počáteční poloha a rychlost částice (ve škálovaných jednotkách).
+    mu : float
+        Gravitační parametr (default 1).
+    L : float
+        Polovina boxu (default 1).
+    newton_steps : int
+        Počet iterací Newtonovy metody pro zpřesnění H.
+
+    Návrat
+    ------
+    r_cross : ndarray (N, 12, 3)
+        Pozice průsečíků (včetně těch mimo box, pokud existují).
+    v_cross : ndarray (N, 12, 3)
+        Rychlosti v těchto bodech.
+    t_cross : ndarray (N, 12)
+        Časové posuny Δt = sqrt(a^3/μ)(M - M0).
+    axis : ndarray (N, 12)
+        Index osy (0,1,2) odpovídající stěně.
+    sign : ndarray (N, 12)
+        Znaménko stěny (+1 nebo -1).
+    """
+    r = np.asarray(r, float)
+    v = np.asarray(v, float)
+    N = len(r)
+    unit = np.eye(3)
+
+    # --- orbitální invariants ---
+    rmag = np.linalg.norm(r, axis=1)
+    vmag = np.linalg.norm(v, axis=1)
+    h = np.cross(r, v)
+    hmag = np.linalg.norm(h, axis=1)
+    A = np.cross(v, h) - mu * r / rmag[:, None]
+    Amag = np.linalg.norm(A, axis=1)
+
+    e = Amag / mu
+    ehat = A / Amag[:, None]
+    hhat = h / hmag[:, None]
+    qhat = np.cross(hhat, ehat)
+    p = hmag**2 / mu
+    a = p / (e**2 - 1)
+    ah = np.abs(a)
+
+    # --- počáteční anomálie H0 ---
+    x0 = np.sum(r * ehat, axis=1)
+    y0 = np.sum(r * qhat, axis=1)
+    nu0 = np.arctan2(y0, x0)
+    H0 = 2 * np.arctanh(np.tan(nu0 / 2) * np.sqrt((e - 1) / (e + 1)))
+    M0 = e * np.sinh(H0) - H0
+
+    # --- výstupy ---
+    nfaces = 6 * 2  # 6 stěn × 2 směry H (+/-)
+    all_r = np.full((N, nfaces, 3), np.nan)
+    all_v = np.full((N, nfaces, 3), np.nan)
+    all_t = np.full((N, nfaces), np.nan)
+    all_axis = np.zeros((N, nfaces), int)
+    all_sign = np.zeros((N, nfaces), int)
+
+    idx = 0
+    for axis in range(3):
+        for sign in (+1, -1):
+            u = unit[axis]
+            ue = np.sum(ehat * u, axis=1)
+            uq = np.sum(qhat * u, axis=1)
+            sE = np.sqrt(e**2 - 1)
+            denom = sE * uq
+
+            for branch_sign in (+1, -1):
+                with np.errstate(invalid="ignore"):
+                    H = branch_sign * np.abs(
+                        np.arcsinh((sign * L / a + e * ue) / denom)
+                    )
+
+                valid = np.isfinite(H) & (denom != 0)
+                if not np.any(valid):
+                    idx += 1
+                    continue
+
+                # --- Newtonovo zpřesnění ---
+                for _ in range(newton_steps):
+                    coshH = np.cosh(H)
+                    sinhH = np.sinh(H)
+                    f = a * (ue * (coshH - e) + uq * sE * sinhH) - sign * L
+                    fp = a * (ue * sinhH + uq * sE * coshH)
+                    H -= f / fp
+
+                coshH = np.cosh(H)
+                sinhH = np.sinh(H)
+                r_vec = (a * (coshH - e))[:, None] * ehat + \
+                        (a * sE * sinhH)[:, None] * qhat
+
+                v_fac = np.sqrt(mu / ah) / (e * coshH - 1)
+                v_vec = v_fac[:,None] * (
+                    sinhH[:,None] * ehat + sE[:,None] * coshH[:,None] * qhat
+                )
+
+                M = e * np.sinh(H) - H
+                t = np.sqrt(ah**3 / mu) * (M - M0)
+
+                all_r[valid, idx] = r_vec[valid]
+                all_v[valid, idx] = v_vec[valid]
+                all_t[valid, idx] = t[valid]
+                all_axis[valid, idx] = axis
+                all_sign[valid, idx] = sign
+                idx += 1
+
+    return all_r, all_v, all_t, all_axis, all_sign
+
+import numpy as np
+
+
+
+
+
+
+def kepler_crossings2(r, v, mu=1.0, L=1.0, newton_steps=100):
+    """
+    Vrátí všechny průsečíky hyperbolické dráhy (včetně počáteční pozice t0=0)
+    se 6 stěnami boxu ±L. Zahrnuje korekci znaménka M podle směru pohybu.
+    """
+    r = np.asarray(r, float)
+    v = np.asarray(v, float)
+    N = len(r)
+    unit = np.eye(3)
+
+    # --- orbitální invariants ---
+    rmag = np.linalg.norm(r, axis=1)
+    vmag = np.linalg.norm(v, axis=1)
+    h = np.cross(r, v)
+    hmag = np.linalg.norm(h, axis=1)
+    A = np.cross(v, h) - mu * r / rmag[:, None]
+    Amag = np.linalg.norm(A, axis=1)
+
+    e = Amag / mu
+    ehat = A / Amag[:, None]
+    hhat = h / hmag[:, None]
+    qhat = np.cross(hhat, ehat)
+    p = hmag**2 / mu
+    a = -p / (e**2 - 1)
+    ah = np.abs(a)
+    sE = np.sqrt(e**2 - 1)
+
+    # --- počáteční anomálie H0 ---
+    x0 = np.sum(r * ehat, axis=1)
+    y0 = np.sum(r * qhat, axis=1)
+    H0 = np.arcsinh(y0 / (a * sE))  # počáteční odhad
+
+    # 🧠 zpřesnění Newtonovou metodou
+    for _ in range(newton_steps):
+        coshH = np.cosh(H0)
+        sinhH = np.sinh(H0)
+        f = a * (coshH - e) - x0
+        fp = a * sinhH
+        H0 -= f / fp
+
+    # --- mean anomaly M0 ---
+    M0 = e * np.sinh(H0) - H0
+
+    # --- výstupy ---
+    nfaces = 6 * 2
+    all_r = np.full((N, nfaces, 3), np.nan)
+    all_v = np.full((N, nfaces, 3), np.nan)
+    all_t = np.full((N, nfaces), np.nan)
+    all_M = np.full((N, nfaces), np.nan)
+    all_axis = np.zeros((N, nfaces), int)
+    all_sign = np.zeros((N, nfaces), int)
+
+    idx = 0
+    for axis in range(3):
+        for sign in (+1, -1):
+            u = unit[axis]
+            ue = np.sum(ehat * u, axis=1)
+            uq = np.sum(qhat * u, axis=1)
+            denom = sE * uq
+
+            for branch_sign in (+1, -1):
+                with np.errstate(invalid="ignore"):
+                    H = branch_sign * np.abs(
+                        np.arcsinh((sign * L / a + e * ue) / denom)
+                    )
+
+                valid = np.isfinite(H) & (denom != 0)
+                if not np.any(valid):
+                    idx += 1
+                    continue
+
+                # --- Newtonovo zpřesnění průsečíku ---
+                for _ in range(newton_steps):
+                    coshH = np.cosh(H)
+                    sinhH = np.sinh(H)
+                    f = a * (ue * (coshH - e) + uq * sE * sinhH) - sign * L
+                    fp = a * (ue * sinhH + uq * sE * coshH)
+                    H -= f / fp
+
+                # --- orientace podle směru pohybu ---
+                orient = np.sign(np.sum(v * qhat, axis=1))
+                H *= orient  # zajistí správný směr anomálie
+
+                coshH = np.cosh(H)
+                sinhH = np.sinh(H)
+
+                # --- pozice a rychlost ---
+                r_vec = (a * (coshH - e))[:, None] * ehat + \
+                        (a * sE * sinhH)[:, None] * qhat
+
+                v_fac = np.sqrt(mu / ah) / (e * coshH - 1)
+                v_vec = v_fac[:, None] * (
+                    sinhH[:, None] * ehat + sE[:, None] * coshH[:, None] * qhat
+                )
+
+                # --- střední anomálie a čas ---
+                M = e * np.sinh(H) - H
+                t = np.sqrt(ah**3 / mu) * (M - M0)
+
+                # --- uložení výsledků ---
+                all_r[valid, idx] = r_vec[valid]
+                all_v[valid, idx] = v_vec[valid]
+                all_t[valid, idx] = t[valid]
+                all_M[valid, idx] = M[valid]
+                all_axis[valid, idx] = axis
+                all_sign[valid, idx] = sign
+                idx += 1
+
+    return all_r, all_v, all_t, all_M, all_axis, all_sign
+
+import numpy as np
+
+def next_crossing_c(r, v, mu=1.0, L=1.0, newton_steps=40):
+    """
+    Najde nejbližší budoucí průsečík hyperbolické dráhy s boxem ±L.
+    Opravená znaménková konvence (žádné zrcadlení).
+    Vektorizovaně pro N částic.
+    """
+    r = np.asarray(r, float)
+    v = np.asarray(v, float)
+    N = len(r)
+    unit = np.eye(3)
+
+    # --- orbitální invariants ---
+    rmag = np.linalg.norm(r, axis=1)
+    h = np.cross(r, v)
+    hmag = np.linalg.norm(h, axis=1)
+    A = np.cross(v, h) - mu * r / rmag[:, None]
+    Amag = np.linalg.norm(A, axis=1)
+
+    e = Amag / mu
+    ehat = A / Amag[:, None]
+    hhat = h / hmag[:, None]
+    qhat = np.cross(hhat, ehat)
+    p = hmag**2 / mu
+    a = p / (e**2 - 1)
+    ah = np.abs(a)
+    sE = np.sqrt(e**2 - 1)
+
+    # --- počáteční anomálie H0 ---
+    x0 = np.sum(r * ehat, axis=1)
+    y0 = np.sum(r * qhat, axis=1)
+    H0 = np.arcsinh(y0 / (a * sE))
+    for _ in range(newton_steps):
+        coshH = np.cosh(H0)
+        sinhH = np.sinh(H0)
+        f = a * (e - coshH) - x0  # opravené znaménko
+        fp = -a * sinhH
+        H0 -= f / fp
+    M0 = e * np.sinh(H0) - H0
+
+    # --- výsledky ---
+    best_dt = np.full(N, np.inf)
+    best_r = np.full((N, 3), np.nan)
+    best_v = np.full((N, 3), np.nan)
+    best_axis = np.full(N, -1, int)
+    best_sign = np.zeros(N, int)
+
+    # --- projdi 6 stěn boxu ---
+    for axis in range(3):
+        for sign in (+1, -1):
+            u = unit[axis]
+            # částice, které se pohybují k této stěně
+            vproj = np.sum(v * u, axis=1)
+            moving = (vproj > 0) if sign > 0 else (vproj < 0)
+            #if not np.any(moving):
+            #    continue
+
+            ue = np.sum(ehat * u, axis=1)
+            uq = np.sum(qhat * u, axis=1)
+            denom = sE * uq
+            valid = np.isfinite(denom) & (denom != 0) # & moving
+            if not np.any(valid):
+                continue
+
+            # --- Newton iterace pro každou částici ---
+            H = H0.copy()
+            for _ in range(newton_steps):
+                coshH = np.cosh(H)
+                sinhH = np.sinh(H)
+                # OPRAVENÝ tvar: r(H) = a[(e - coshH) ehat + sE sinhH qhat]
+                f = a * (ue * (e - coshH) + uq * sE * sinhH) - sign * L
+                fp = a * (-ue * sinhH + uq * sE * coshH)
+                H -= f / fp
+
+            coshH = np.cosh(H)
+            sinhH = np.sinh(H)
+            r_vec = (a * (e - coshH))[:, None] * ehat + \
+                    (a * sE * sinhH)[:, None] * qhat
+
+            inside = np.all(np.abs(r_vec) <= L + 1e-8, axis=1)
+            forward = (H > H0)
+            good = valid & inside & forward
+
+            if not np.any(good):
+                continue
+
+            v_fac = np.sqrt(mu / ah) / (e * coshH - 1)
+            v_vec = v_fac[:, None] * (
+                -sinhH[:, None] * ehat + sE[:, None] * coshH[:, None] * qhat
+            )
+
+            M = e * np.sinh(H) - H
+            dt = np.sqrt(ah**3 / mu) * (M - M0)
+
+            better = good & (dt > 0) & (dt < best_dt)
+            best_dt[better] = dt[better]
+            best_r[better] = r_vec[better]
+            best_v[better] = v_vec[better]
+            best_axis[better] = axis
+            best_sign[better] = sign
+
+    return best_r, best_v, best_dt, best_axis, best_sign
+
+import numpy as np
+
+import numpy as np
+
+import numpy as np
+
+import numpy as np
+
+def cube_crossings_newton(
+    r0, v0, mu, L,
+    tol=1e-13, max_iter=50,
+    filter_inside=True,
+    eps_plane=1e-12,              # tolerance ke stěně (kolmá souř.) pro "inside"; 0=striktně
+    eps_interior_rel=5e-13,     # tolerance uvnitř čtverce stěny relativně k L
+    eps_interior_abs=5e-12,     # minimální absolutní tolerance
+    snap_on_input=True,         # pokud r0 leží na stěně, vrátí přesně tenhle kořen
+    snap_plane_tol=1e-12        # tolerance pro test "r0 je na stěně"
+):
+    """
+    Najde 12 průsečíků hyperbolické dráhy (e>1) s rovinami stěn krychle x,y,z=±L.
+    - Newtonem doladí kořeny rovnice A cosh H + B sinh H + C = 0.
+    - Vrací r, v, dt (čas od startu), H pro 12 slotů:
+      pořadí stěn: [-x, +x, -y, +y, -z, +z], u každé nejdřív n·v<0 (příjezd), pak n·v>0 (odjezd).
+    - Neexistující/mimo-plochu → NaN.
+
+    Parametry:
+      r0, v0 ... (N,3) nebo (3,) počáteční stav
+      mu      ... gravitační parametr
+      L       ... polovina hrany krychle (stěny v ±L)
+      filter_inside ... True = ponechá jen průsečíky uvnitř čtverce stěny
+    """
+
+    # ---------- helpers ----------
+    def _as_array(x):
+        x = np.asarray(x, float)
+        return x[None, :] if x.ndim == 1 else x
+
+    def _diff_of_squares(A, B):
+        # numericky stabilní A^2 - B^2
+        m = np.maximum(np.abs(A), np.abs(B))
+        out = np.zeros_like(m)
+        mask = m > 0
+        a = A[mask]/m[mask]
+        b = B[mask]/m[mask]
+        out[mask] = (m[mask]**2) * ((a - b) * (a + b))
+        return out
+
+    def _sinh_cosh_stable(H):
+        """Stabilní sinh/cosh i pro velká |H| (~50)."""
+        H = np.asarray(H, float)
+        absH = np.abs(H); sgn = np.sign(H)
+        sH = np.empty_like(H); cH = np.empty_like(H)
+
+        small = absH < 1e-6
+        if np.any(small):
+            Hs = H[small]; H2 = Hs*Hs
+            sH[small] = Hs * (1 + H2/6 + H2*H2/120)
+            cH[small] = 1 + H2/2 + H2*H2/24
+
+        mid = (absH >= 1e-6) & (absH <= 50.0)
+        if np.any(mid):
+            a = absH[mid]
+            u = np.exp(-a)
+            invu = 1.0/u
+            cH[mid] = 0.5*(invu + u)
+            sH[mid] = 0.5*(invu - u)*sgn[mid]
+
+        big = absH > 50.0
+        if np.any(big):
+            Hb = 50.0*sgn[big]
+            sH[big] = np.sinh(Hb)
+            cH[big] = np.cosh(Hb)
+        return sH, cH
+
+    # ---------- vstup a orbitální prvky ----------
+    r0 = _as_array(r0); v0 = _as_array(v0)
+    N = r0.shape[0]
+
+    rmag = np.linalg.norm(r0, axis=1)
+    v2   = np.einsum('ij,ij->i', v0, v0)
+    hvec = np.cross(r0, v0)
+    hmag = np.linalg.norm(hvec, axis=1)
+    if np.any(hmag == 0.0):
+        raise ValueError("Degenerace: nulový moment hybnosti.")
+    hhat = hvec / hmag[:, None]
+
+    Avec = np.cross(v0, hvec) - mu * r0 / rmag[:, None]
+    Amag = np.linalg.norm(Avec, axis=1)
+    e    = Amag / mu
+    if np.any(e <= 1.0):
+        raise ValueError("Funkce je pro hyperbolické dráhy (e>1).")
+    ehat = Avec / Amag[:, None]
+    qhat = np.cross(hhat, ehat)
+
+    epsE = 0.5*v2 - mu/rmag     # >0 pro hyperbolu
+    aK   = -mu/(2*epsE)         # <0
+    ah   = -aK                  # >0 = |a|
+    n    = np.sqrt(mu/ah**3)    # mean motion
+    sqe1 = np.sqrt(e*e - 1.0)   # (N,)
+
+    # ---------- roviny stěn ----------
+    normals = np.array([[1,0,0],[1,0,0],
+                        [0,1,0],[0,1,0],
+                        [0,0,1],[0,0,1]], float)   # (6,3)
+    b = np.array([-L,+L,-L,+L,-L,+L], float)       # (6,)
+    # koeficienty A,B,C v A cosh H + B sinh H + C = 0 (H od periapsidy!)
+    eN = ehat @ normals.T                          # (N,6)
+    qN = qhat @ normals.T                          # (N,6)
+    A = (ah*e)[:, None]        * eN                # (N,6)
+    B = (ah*sqe1)[:, None]     * qN                # (N,6)
+    C = -ah[:, None]           * eN - b[None, :]   # (N,6)
+
+    # ---------- closed-form seedy + rozdělení do větví podle sign(g') ----------
+    H_neg = np.full((N,6), np.nan)   # n·v < 0
+    H_pos = np.full((N,6), np.nan)   # n·v > 0
+
+    cosh_dom = np.abs(A) > np.abs(B)
+    sinh_dom = np.abs(B) > np.abs(A)
+    exp_dom  = ~(cosh_dom | sinh_dom)
+
+    # cosh-dominant: 0/1(dvojný)/2 kořeny
+    if np.any(cosh_dom):
+        A_c = A[cosh_dom]; B_c = B[cosh_dom]; C_c = C[cosh_dom]
+        R  = np.sqrt(np.maximum(_diff_of_squares(A_c, B_c), 0.0))
+        ratio = np.clip(B_c/A_c, -1+1e-16, 1-1e-16)
+        delta = np.arctanh(ratio)
+        X = -C_c / R
+
+        two = X > 1.0 + 1e-15
+        dbl = np.abs(X - 1.0) <= 1e-15
+
+        if np.any(two):
+            z = np.arccosh(X[two])
+            Hm = -z - delta[two]
+            Hp = +z - delta[two]
+            sHm, cHm = _sinh_cosh_stable(Hm)
+            sHp, cHp = _sinh_cosh_stable(Hp)
+            gp_m = A_c[two]*sHm + B_c[two]*cHm
+            gp_p = A_c[two]*sHp + B_c[two]*cHp
+            rows, cols = np.nonzero(cosh_dom)
+            rr, cc = rows[two], cols[two]
+            put_neg = gp_m < 0
+            H_neg[rr[put_neg], cc[put_neg]] = Hm[put_neg]
+            H_pos[rr[~put_neg], cc[~put_neg]] = Hm[~put_neg]
+            put_neg = gp_p < 0
+            H_neg[rr[put_neg], cc[put_neg]] = Hp[put_neg]
+            H_pos[rr[~put_neg], cc[~put_neg]] = Hp[~put_neg]
+
+        if np.any(dbl):
+            Hd = -delta[dbl]
+            sHd, cHd = _sinh_cosh_stable(Hd)
+            gp_d = A_c[dbl]*sHd + B_c[dbl]*cHd
+            rows, cols = np.nonzero(cosh_dom)
+            rr, cc = rows[dbl], cols[dbl]
+            put_neg = gp_d < 0
+            H_neg[rr[put_neg], cc[put_neg]] = Hd[put_neg]
+            H_pos[rr[~put_neg], cc[~put_neg]] = Hd[~put_neg]
+
+    # sinh-dominant: 1 kořen
+    if np.any(sinh_dom):
+        A_s = A[sinh_dom]; B_s = B[sinh_dom]; C_s = C[sinh_dom]
+        R  = np.sqrt(np.maximum(_diff_of_squares(B_s, A_s), 0.0))
+        ratio = np.clip(A_s/B_s, -1+1e-16, 1-1e-16)
+        delta = np.arctanh(ratio)
+        H1 = np.arcsinh(np.clip(-C_s/R, -1e300, 1e300)) - delta
+        sH, cH = _sinh_cosh_stable(H1)
+        gp = A_s*sH + B_s*cH
+        rows, cols = np.nonzero(sinh_dom)
+        put_neg = gp < 0
+        H_neg[rows[put_neg], cols[put_neg]] = H1[put_neg]
+        H_pos[rows[~put_neg], cols[~put_neg]] = H1[~put_neg]
+
+    # exponenciální hrana: A≈±B (nejvýš 1 kořen)
+    if np.any(exp_dom):
+        Ae = A[exp_dom]; Be = B[exp_dom]; Ce = C[exp_dom]
+        rows, cols = np.nonzero(exp_dom)
+        mask_plus = np.isclose(Ae, Be, rtol=0, atol=np.finfo(float).eps*(np.abs(Ae)+np.abs(Be)))
+        if np.any(mask_plus):
+            A1 = Ae[mask_plus]; C1 = Ce[mask_plus]
+            r = -C1 / A1
+            ok = r > 0
+            H1 = np.full_like(r, np.nan); H1[ok] = np.log(r[ok])
+            sH, cH = _sinh_cosh_stable(H1[ok])
+            gp = A1[ok]*sH + Be[mask_plus][ok]*cH
+            rws, cls = rows[mask_plus][ok], cols[mask_plus][ok]
+            put_neg = gp < 0
+            H_neg[rws[put_neg], cls[put_neg]] = H1[put_neg]
+            H_pos[rws[~put_neg], cls[~put_neg]] = H1[~put_neg]
+        mask_minus = ~mask_plus
+        if np.any(mask_minus):
+            A2 = Ae[mask_minus]; C2 = Ce[mask_minus]
+            r = -C2 / A2
+            ok = r > 0
+            H2 = np.full_like(r, np.nan); H2[ok] = -np.log(r[ok])
+            sH, cH = _sinh_cosh_stable(H2[ok])
+            gp = A2[ok]*sH + Be[mask_minus][ok]*cH
+            rws, cls = rows[mask_minus][ok], cols[mask_minus][ok]
+            put_neg = gp < 0
+            H_neg[rws[put_neg], cls[put_neg]] = H2[put_neg]
+            H_pos[rws[~put_neg], cls[~put_neg]] = H2[~put_neg]
+
+    # ---------- SNAP: pokud r0 je na stěně, vynutíme přesně tento kořen ----------
+    snapped = np.zeros((N,12), bool)
+    if snap_on_input:
+        on_face6 = np.zeros((N,6), bool)
+        on_face6[:,0] = np.abs(r0[:,0] + L) <= snap_plane_tol
+        on_face6[:,1] = np.abs(r0[:,0] - L) <= snap_plane_tol
+        on_face6[:,2] = np.abs(r0[:,1] + L) <= snap_plane_tol
+        on_face6[:,3] = np.abs(r0[:,1] - L) <= snap_plane_tol
+        on_face6[:,4] = np.abs(r0[:,2] + L) <= snap_plane_tol
+        on_face6[:,5] = np.abs(r0[:,2] - L) <= snap_plane_tol
+
+        if np.any(on_face6):
+            # spočti H* (od periapsidy) tak, aby r(H*)≈r0 – vyber znaménko podle lepší rekonstrukce
+            r_e = np.einsum('ij,ij->i', r0, ehat)       # (N,)
+            coshH_abs = (r_e/ah + 1.0) / e
+            coshH_abs = np.clip(coshH_abs, 1.0, np.inf)
+            H_abs = np.arccosh(coshH_abs)              # (N,)
+
+            def recon_r(Hvec):
+                sH = np.sinh(np.clip(Hvec, -50, 50))[:, None]
+                cH = np.cosh(np.clip(Hvec, -50, 50))[:, None]
+                e_col  = e[:, None]; ah_col = ah[:, None]; sq_col = sqe1[:, None]
+                return ah_col*((e_col*cH - 1.0)*ehat + sq_col*sH*qhat)
+
+            r_plus  = recon_r(+H_abs)
+            r_minus = recon_r(-H_abs)
+            err_plus  = np.linalg.norm(r_plus  - r0, axis=1)
+            err_minus = np.linalg.norm(r_minus - r0, axis=1)
+            H_star = np.where(err_plus <= err_minus, +H_abs, -H_abs)  # (N,)
+
+            # vlož do příslušného slotu podle sign(g'(H*))
+            sHs, cHs = _sinh_cosh_stable(H_star[:, None])
+            gp_face = A*sHs + B*cHs
+            sign_nv = np.sign(gp_face)
+
+            rows, cols = np.nonzero(on_face6)
+            for i, j in zip(rows, cols):
+                if sign_nv[i, j] < 0:
+                    H_neg[i, j] = H_star[i]; snapped[i, j] = True
+                elif sign_nv[i, j] > 0:
+                    H_pos[i, j] = H_star[i]; snapped[i, j+6] = True
+                else:
+                    H_neg[i, j] = H_star[i]; H_pos[i, j] = H_star[i]
+                    snapped[i, j] = True; snapped[i, j+6] = True
+
+    # ---------- spoj H do 12 slotů ----------
+    H_all = np.concatenate([H_neg, H_pos], axis=1)  # (N,12)
+
+    # ---------- Newtonovo zpřesnění (jen tam, kde máme seed a není snapped) ----------
+    A12 = np.concatenate([A, A], axis=1)
+    B12 = np.concatenate([B, B], axis=1)
+    C12 = np.concatenate([C, C], axis=1)
+
+    H = np.array(H_all, dtype=float)
+    active = np.isfinite(H)
+    if snap_on_input:
+        active &= ~snapped
+
+    for _ in range(max_iter):
+        if not np.any(active): break
+        sH, cH = _sinh_cosh_stable(H)
+        g  = A12*cH + B12*sH + C12
+        g1 = A12*sH + B12*cH
+        with np.errstate(divide='ignore', invalid='ignore'):
+            d = np.where(np.abs(g1) > 0, g/g1, 0.0)
+        d = np.where(active, d, 0.0)
+        H_new = H - d
+        if np.nanmax(np.abs(d[active])) < tol:
+            H = H_new
+            break
+        H = H_new
+        active = np.isfinite(H) & (~snapped if snap_on_input else True)
+
+    H_all = H
+
+    # ---------- čas (od startu), poloha, rychlost ----------
+    # t(H) = (e*sinh H - H)/n  → čas od periapsidy
+    sH, cH = _sinh_cosh_stable(np.clip(H_all, -50, 50))
+    t_abs = (e[:, None]*sH - H_all) / n[:, None]     # (N,12)
+
+    # čas startu: H* od periapsidy podle recon výše (volba znaménka, aby r(H*)≈r0)
+    r_e0 = np.einsum('ij,ij->i', r0, ehat)
+    coshH0_abs = (r_e0/ah + 1.0)/e
+    coshH0_abs = np.clip(coshH0_abs, 1.0, np.inf)
+    H0_abs = np.arccosh(coshH0_abs)
+    # vyber znaménko dle rekonstrukce
+    def recon_r_scalar(Hvec):
+        sH0 = np.sinh(np.clip(Hvec, -50, 50))[:, None]
+        cH0 = np.cosh(np.clip(Hvec, -50, 50))[:, None]
+        return (ah[:, None]*((e[:, None]*cH0 - 1.0)*ehat + sqe1[:, None]*sH0*qhat))
+    rp = recon_r_scalar(+H0_abs); rm = recon_r_scalar(-H0_abs)
+    H0 = np.where(np.linalg.norm(rp - r0, axis=1) <= np.linalg.norm(rm - r0, axis=1), +H0_abs, -H0_abs)
+    sH0, cH0 = _sinh_cosh_stable(H0)
+    t0 = (e*sH0 - H0) / n                         # (N,)
+    dt = t_abs - t0[:, None]                      # (N,12) čas od startu
+
+    # r(H), v(H)
+    e_col  = e[:, None, None]
+    ah_col = ah[:, None, None]
+    sq_col = sqe1[:, None, None]
+    cH_col = cH[:, :, None]
+    sH_col = sH[:, :, None]
+    ehat_col = ehat[:, None, :]
+    qhat_col = qhat[:, None, :]
+
+    # r(H) = ah[(e coshH - 1) ê + sqrt(e^2-1) sinhH q̂]
+    r = ah_col * ((e_col*cH_col - 1.0)*ehat_col + sq_col*sH_col*qhat_col)  # (N,12,3)
+
+    # v(H) = sqrt(mu/ah) * [ (sinhH ê + sqrt(e^2-1) coshH q̂) / (e coshH - 1) ]
+    denom = (e[:, None]*cH - 1.0)
+    denom_col = denom[:, :, None]
+    v_pref = np.sqrt(mu/ah)[:, None, None]
+
+    # stabilní větev pro velká |H|
+    Habs = np.abs(H_all); Hswitch = 20.0
+    v_exact = v_pref * ((sH_col*ehat_col + sq_col*cH_col*qhat_col) / denom_col)
+    v = v_exact.copy()
+    use_fast = Habs > Hswitch
+    if np.any(use_fast):
+        tanhH = np.tanh(np.clip(H_all, -50, 50))
+        ratio_s = (tanhH / e[:, None])[:, :, None]
+        ratio_c = (1.0   / e[:, None])[:, :, None]
+        v_fast = v_pref * (ratio_s*ehat_col + sq_col*ratio_c*qhat_col)
+        v[use_fast[:, :, None]] = v_fast[use_fast[:, :, None]]
+
+
+    return r, v, dt, H_all

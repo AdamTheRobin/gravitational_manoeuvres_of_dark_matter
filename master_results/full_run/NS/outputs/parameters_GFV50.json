@@ -1,0 +1,19 @@
+{
+    "size": 1000000000,
+    "boxSize": 133302857.14285713,
+    "frameVelocity": 200.0,
+    "mass": 2.78474e+30,
+    "radius": 12.0,
+    "startTime": "2026-04-20 03:52:42.455146",
+    "endTime": "2026-04-20 04:14:05.966010",
+    "distributionVelocity": 50,
+    "crossing_fraction": 1.9999999999999997e-09,
+    "straight_line_fraction": 0.0,
+    "stellarType": {
+        "mass": 2.78474e+30,
+        "radius": 12,
+        "name": "https://ufn.ru/en/articles/2014/8/a/A"
+    },
+    "v_max": 1000,
+    "v_step": 20
+}

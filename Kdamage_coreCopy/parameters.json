@@ -1,0 +1,11 @@
+{
+    "step": 10,
+    "size": 100000,
+    "activeSize": 1000,
+    "boxSize": 5000000,
+    "frameVelocity": 200,
+    "mass": 1.9891e+30,
+    "radius": 700000.0,
+    "totalParticles": 100000,
+    "totalTime": 2786890
+}

@@ -1,0 +1,53 @@
+#!/bin/bash
+
+#SBATCH --job-name Python_Simulace
+#SBATCH --output job_%j.out
+#SBATCH --error job_%j.err
+#SBATCH --mail-user=cervead4@cvut.cz
+#SBATCH --mail-type=END,FAIL,TIME_LIMIT
+#SBATCH --account FTA-25-76
+#SBATCH --nodes=1
+#SBATCH --tasks-per-node=128
+#SBATCH --time 48:00:00
+#SBATCH --partition qcpu
+
+# Kontrola, zda byl zadán argument (název python skriptu)
+if [ -z "$1" ]; then
+    echo "Chyba: Musíš zadat název skriptu! Příklad: sbatch run.job moje_simulace.py"
+    exit 1
+fi
+
+PYTHON_SCRIPT=$1
+
+# 1. Čištění a Nahrání modulů
+ml purge
+ml Python/3.11.3-GCCcore-12.3.0
+source /home/adamcervenka/python/bin/activate
+
+# 2. Nastavení paralelizace
+# Aby se vnitřní knihovny (numpy) nepraly s Daskem, nastavíme OMP na 1.
+# Dask si pak sám pořeší rozdělení práce mezi 128 vláken.
+export OMP_NUM_THREADS=1
+export OMP_STACKSIZE=200G
+
+# 3. Informace pro SSH tunel (vypíše se do .out souboru)
+NODE_HOSTNAME=$(hostname)
+USER_NAME=$(whoami)
+
+echo "===================================================================="
+echo "JOB ID: $SLURM_JOB_ID"
+echo "SIMULACE BĚŽÍ NA UZLU: $NODE_HOSTNAME"
+echo "===================================================================="
+echo "PRO ZOBRAZENÍ DASK DASHBOARDU:"
+echo "1. Otevři nový terminál u sebe v PC (ne na clusteru)"
+echo "2. Spusť tento příkaz:"
+echo ""
+echo "   ssh -N -L 8787:${NODE_HOSTNAME}:8787 ${USER_NAME}@karolina.it4i.cz"
+echo ""
+echo "3. V prohlížeči otevři: http://localhost:8787"
+echo "===================================================================="
+
+# 4. Spuštění samotného Python skriptu
+python -u "$PYTHON_SCRIPT"
+
+exit 0

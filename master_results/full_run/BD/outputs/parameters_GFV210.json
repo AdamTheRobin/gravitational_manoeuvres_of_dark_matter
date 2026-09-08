@@ -1,0 +1,19 @@
+{
+    "size": 1000000000,
+    "boxSize": 10579591.836734695,
+    "frameVelocity": 200.0,
+    "mass": 7.9564e+28,
+    "radius": 70000.0,
+    "startTime": "2026-04-19 02:44:25.674590",
+    "endTime": "2026-04-19 03:08:05.016600",
+    "distributionVelocity": 210,
+    "crossing_fraction": 7.8173e-05,
+    "straight_line_fraction": 9.999999999999999e-10,
+    "stellarType": {
+        "mass": 7.9564e+28,
+        "radius": 70000.0,
+        "name": "https://iopscience.iop.org/article/10.3847/1538-4357/ad0b12/pdf"
+    },
+    "v_max": 1000,
+    "v_step": 20
+}
