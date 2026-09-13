@@ -545,21 +545,14 @@ def argmin_positive(A, axis=1, tol=0.0):
     vals = np.take_along_axis(A, np.expand_dims(idx, axis=axis), axis=axis).squeeze(axis=axis)
     return idx, vals
 
-import dask
-import dask.array as da
 
-import numpy as np
-import dask
-import dask.array as da
-
-import numpy as np
-import dask
-import dask.array as da
 
 def daskKeplerCrossing(r0_np, v0_np, mu, L,
                        chunk=100_000,
                        scheduler="threads",
                        compute_now=True):
+    import dask
+    import dask.array as da
 
     r0_da = da.from_array(np.asarray(r0_np, dtype=float), chunks=(chunk, 3))
     v0_da = da.from_array(np.asarray(v0_np, dtype=float), chunks=(chunk, 3))

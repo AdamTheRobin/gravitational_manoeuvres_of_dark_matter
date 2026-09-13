@@ -29,7 +29,7 @@ class oneUniformStarSystem:
         return acceleration
 
     def potential(self, position):
-        return 2*G*self.mass/np.linalg.norm(position, axis=1)
+        return 2*G*self.mass/(np.linalg.norm(position, axis=1))
 
 
 

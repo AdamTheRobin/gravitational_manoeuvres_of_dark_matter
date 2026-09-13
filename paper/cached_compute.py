@@ -8,7 +8,7 @@ import inspect
 import os
 import pickle
 
-DEFAULT_FILE = "/Users/macadam/Documents/GitHub/DaMaGE/paper/function_cache.pkl"
+DEFAULT_FILE = "./function_cache.pkl"
 
 
 def _load(file_path: str) -> dict:

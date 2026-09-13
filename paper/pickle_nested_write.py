@@ -1,7 +1,7 @@
 import pickle
 import os
 
-DEFAULT_SOUBOR = "/Users/macadam/Documents/GitHub/DaMaGE/paper/data.pkl"
+DEFAULT_SOUBOR = "./data.pkl"
 
 
 def zapis_do_pickle(
@@ -79,6 +79,8 @@ def _vypis_uzel(uzel: dict, uroven: int) -> None:
 def _shrnuti_hodnoty(hodnota) -> str:
     typ = type(hodnota).__name__
     try:
+        if hasattr(hodnota, "shape"):
+            return f"{typ} (shape={hodnota.shape})"
         return f"{typ} (len={len(hodnota)})"
     except TypeError:
         return f"{typ} = {hodnota!r}"

@@ -281,7 +281,7 @@ if __name__ == "__main__":
     from starDictionary import M, R
     args = {
         "values": {
-            "step": [0.01, "s"],
+            "step": [1.0, "s"],
             "size": [1e3, "-"],
             "activeSize": [100, "-"],
             "boxSize": [1e7, "km"],

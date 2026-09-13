@@ -60,7 +60,7 @@ class ParticleCrestClass(Particles):
         self.currentIndex = len(self.position)
 
     def assignPosition(self):
-        positions = self.Distribution.assignPositionOnEdge(self.velocity, self.boxSize)
+        positions = self.Distribution.assignPositionOnEdge(self.velocity, self.boxSize)[0]
         return positions
 
 class ActiveParticlesClass(Particles):
