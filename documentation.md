@@ -1,4 +1,4 @@
-# Three Trajectories
+# Documentation
 
 Three independent implementations of the same gravitational manoeuvre, mapped one function per box against the algorithm as written in the master's thesis *"The Influence of Gravitational Slingshot on the Velocity Distribution of Dark Matter"* (A. Červenka, 2026). Thesis section/equation numbers are given under each function name.
 
@@ -80,7 +80,7 @@ flowchart TD
 | `constants.py`, `starDictionary.py` | `G`; `M`, `R` of star `'G'` |
 | `directories.py` | `make_directory()` |
 
-`simulation.py` only ever runs the one star hardcoded in its `__main__` block. To run all 11 stellar types, use [`runFullSimulation.py`](damage_core/runFullSimulation.py) — it loops `starKeys` and subprocess-calls [`fluxOfSystem_repair.py`](damage_core/fluxOfSystem_repair.py) once per star. As shipped, `starKeys = ["G"]` and the full `starDictionary.stars.keys()` line is commented out, so it currently still only runs the Sun.
+`simulation.py` only ever runs the one star hardcoded in its `__main__` block. To run all 11 stellar types, use [`runFullSimulation.py`](damage_core/runFullSimulation.py) — it loops `starKeys` and subprocess-calls [`fluxOfSystem_repair.py`](damage_core/fluxOfSystem_repair.py) once per star.
 
 ---
 
@@ -140,8 +140,7 @@ flowchart TD
     BUNCH --> SAVE
 ```
 
-> `useDask=True` is the default inside `pickTheSolution()`, so step 7 is `daskKeplerCrossing()` — Dask used locally (`dask.array`, threaded), not distributed.
-> `test=True` is **no longer** the default (fixed in the working tree) — a normal run does not open a blocking plot window anymore.
+
 
 ### Files switched on
 
@@ -230,7 +229,6 @@ flowchart TD
     PAR --> SAVE2
 ```
 
-> `pickTheSolution()` in this directory defaults to `useDask=False`, so step 7 is plain `keplerCrossing()`.
 
 ### Files switched on
 
@@ -266,8 +264,7 @@ Every method's `simulation.py` on its own only ever simulates one star at a time
 | Kepler | [`Kdamage_coreCopy/fluxOfSystem.py`](Kdamage_coreCopy/fluxOfSystem.py) | works — loops all 11 stars × velocity bins, size `1e9` |
 | Kepler + Dask | [`damage_core_KeplerDask/fluxOfSystem.py`](damage_core_KeplerDask/fluxOfSystem.py) | works — same loop, each star/velocity call runs the Dask pipeline |
 
-`runFullSimulation.py`/`fluxOfSystem_repair.py` exists in all three directories (identical subprocess-per-star pattern) but is only load-bearing for the step method — for the two Kepler variants, `fluxOfSystem.py` already loops over every star in-process, and `runFullSimulation.py` is a redundant, still-crippled alternative (and outright broken in `damage_core_KeplerDask/`, since `fluxOfSystem_repair.py` doesn't exist there).
+`runFullSimulation.py`/`fluxOfSystem_repair.py` exists in all three directories (identical subprocess-per-star pattern) but is only load-bearing for the step method — for the two Kepler variants, `fluxOfSystem.py` already loops over every star in-process, and `runFullSimulation.py` is a redundant.
 
 ---
 
-*Built from the current repo state (branch `main`, after commit `ba47651`, plus uncommitted fixes: `test=False` default in `Kdamage_coreCopy/simulation.py`, the `import keplerOrbit` dead code removed from `damage_core_KeplerDask/Ksolver.py`'s `pickTheSolution()`, and the `Ksolver.py`/`simulation.py` variable rename in `damage_core_KeplerDask/`). Thesis section numbers refer to F4-DP-2026-Cervenka-Adam-dp_jcf_26_cervenka.pdf, Chapter 3. Full run instructions: [README.md](README.md).*

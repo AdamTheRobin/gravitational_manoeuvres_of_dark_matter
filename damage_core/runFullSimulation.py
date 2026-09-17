@@ -3,8 +3,8 @@ import sys
 import multiprocessing as mp
 from starDictionary import stars
 
-# starKeys = list(stars.keys())
-starKeys = ["G"]
+starKeys = list(stars.keys())
+
 for key in starKeys:
     print(f"Now the {key} is given")
     print(f"####################################################")

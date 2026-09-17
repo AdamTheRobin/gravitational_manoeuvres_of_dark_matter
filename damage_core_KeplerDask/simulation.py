@@ -305,7 +305,7 @@ if __name__ == "__main__":
             "radius": [R, ""],
             "distributionVelocity": [10, ""]
         },
-        "save_directory": rf"/results/test/",
+        "save_directory": rf"./results/test/",
         "saveOptions": {"saveSimulationHere": True}
     }
     sim = Simulation(args, v_max=540, v_step=20)
