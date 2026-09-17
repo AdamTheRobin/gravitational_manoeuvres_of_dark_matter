@@ -343,7 +343,7 @@ if __name__ == "__main__":
             "bar": None,
         },
         "id": None,
-        "test": True,
+        "test": False,
         "test_type" : "init_velocity_distribution",
         "test_dict" : { "impact_parameter" : {
                             "scale" : "linear",

@@ -58,33 +58,33 @@ class Simulation:
         import scaling
         import numpy as np
 
-        mu = constants.G * self.mass
+        grav_param = constants.G * self.mass
 
         # Inicializace distribuce lokálně ve workeru
         dist_worker = Dist.diracCM(self.distributionVelocity, self.frameVelocity)
 
         # 1. Generování částic
         res_far = Dist.FullAcceptReject(dist_worker.generateFluxPDF, int(current_chunk_size))
-        v_crest = np.ascontiguousarray(res_far[0], dtype=np.float64)
+        velocity_crest = np.ascontiguousarray(res_far[0], dtype=np.float64)
         del res_far
 
         # 2. Pozice
-        p_crest, _ = dist_worker.assignPositionOnEdge(v_crest, self.boxSize)
-        p_crest = np.ascontiguousarray(p_crest, dtype=np.float64)
+        position_crest, _ = dist_worker.assignPositionOnEdge(velocity_crest, self.boxSize)
+        position_crest = np.ascontiguousarray(position_crest, dtype=np.float64)
 
         # 3. Akcelerace do potenciálu
-        dist = np.sqrt(p_crest[:, 0] ** 2 + p_crest[:, 1] ** 2 + p_crest[:, 2] ** 2)
-        pot = 2 * mu / dist
-        v_sq = v_crest[:, 0] ** 2 + v_crest[:, 1] ** 2 + v_crest[:, 2] ** 2
+        distance = np.sqrt(position_crest[:, 0] ** 2 + position_crest[:, 1] ** 2 + position_crest[:, 2] ** 2)
+        pot = 2 * grav_param / distance
+        velocity_sq = velocity_crest[:, 0] ** 2 + velocity_crest[:, 1] ** 2 + velocity_crest[:, 2] ** 2
 
-        scaling_factor = np.sqrt(1 + np.divide(pot, v_sq, out=np.zeros_like(pot), where=v_sq != 0))
-        velocity = v_crest * scaling_factor[:, np.newaxis]
-        position = p_crest.copy()
+        scaling_factor = np.sqrt(1 + np.divide(pot, velocity_sq, out=np.zeros_like(pot), where=velocity_sq != 0))
+        velocity = velocity_crest * scaling_factor[:, np.newaxis]
+        position = position_crest.copy()
 
-        del v_crest, p_crest, dist, pot, v_sq, scaling_factor
+        del velocity_crest, position_crest, distance, pot, velocity_sq, scaling_factor
 
         # 4. Kolize a Keplerův solver
-        p_hit = Ksolver.will_hit_star_vec(position, velocity, mu, self.radius)
+        p_hit = Ksolver.will_hit_star_vec(position, velocity, grav_param, self.radius)
 
         # Definice masek
         mask_straight = p_hit["straight_line"]
@@ -97,56 +97,56 @@ class Simulation:
         # --- ČÁST A: Zpracování objektů, které narazí na povrch (Crossers) ---
         if np.any(mask_influenced_crossers):
             # Škálování crosserů pro solver
-            c_ps, c_vs, _ = scaling.scaleState(position[mask_influenced_crossers],
+            crossers_position_scaled, crossers_velocity_scaled, _ = scaling.scaleState(position[mask_influenced_crossers],
                                                velocity[mask_influenced_crossers],
-                                               problem="Kepler", mode="to", mu=mu, L=self.boxSize)
+                                               problem="Kepler", mode="to", mu=grav_param, L=self.boxSize)
 
             # Nalezení bodu vstupu na hvězdu
             R_scaled = self.radius / self.boxSize
-            t_on, p_on, v_on = Ksolver.find_star_crossing(r=c_ps, v=c_vs, R=R_scaled, mu=1)
+            time_on_star, position_on_star, velocity_on_star = Ksolver.find_star_crossing(position=crossers_position_scaled, velocity=crossers_velocity_scaled, R=R_scaled, grav_param=1)
 
             # Škálování zpět pro iho_next_hit
-            p_on_f, v_on_f, _ = scaling.scaleState(p_on, v_on, t=t_on, problem="Kepler", mode="from", mu=mu,
+            position_on_star_unscaled, velocity_on_star_unscaled, _ = scaling.scaleState(position_on_star, velocity_on_star, t=time_on_star, problem="Kepler", mode="from", mu=grav_param,
                                                    L=self.boxSize)
 
             # Výpočet výstupu z hvězdy
-            t_from, p_from, v_from = Ksolver.iho_next_hit(p_on_f, v_on_f, mu=mu, R=self.radius)
+            time_from_star, position_from_star, velocity_from_star = Ksolver.iho_next_hit(position_on_star_unscaled, velocity_on_star_unscaled, grav_param=grav_param, R=self.radius)
 
             # Aktualizace pozic a rychlostí pro ty, co prošli hvězdou
-            position[mask_influenced_crossers] = p_from
-            velocity[mask_influenced_crossers] = v_from
+            position[mask_influenced_crossers] = position_from_star
+            velocity[mask_influenced_crossers] = velocity_from_star
 
-            del c_ps, c_vs, p_on, v_on, p_on_f, v_on_f, p_from, v_from
+            del crossers_position_scaled, crossers_velocity_scaled, position_on_star, velocity_on_star, position_on_star_unscaled, velocity_on_star_unscaled, position_from_star, velocity_from_star
 
         # --- ČÁST B: Finální propagace všech zakřivených drah (Passers) ---
         if np.any(mask_passers):
-            ps, vs, _ = scaling.scaleState(position[mask_passers], velocity[mask_passers],
-                                           problem="Kepler", mode="to", mu=mu, L=self.boxSize)
+            passers_position_scaled, passers_velocity_scaled, _ = scaling.scaleState(position[mask_passers], velocity[mask_passers],
+                                           problem="Kepler", mode="to", mu=grav_param, L=self.boxSize)
 
             # pickTheSolution dořeší trajektorii na konec (např. k hranici boxu)
-            rp, rv, _ = Ksolver.pickTheSolution(ps, vs, mu=1, L=1, passers=mask_passers[mask_passers])
+            passers_position_result, passers_velocity_result, _ = Ksolver.pickTheSolution(passers_position_scaled, passers_velocity_scaled, grav_param=1, box_half_length=1, passers=mask_passers[mask_passers])
 
-            fp, fv, _ = scaling.scaleState(rp, rv, problem="Kepler", mode="from", mu=mu, L=self.boxSize)
+            passers_position_final, passers_velocity_final, _ = scaling.scaleState(passers_position_result, passers_velocity_result, problem="Kepler", mode="from", mu=grav_param, L=self.boxSize)
 
-            position[mask_passers] = fp
-            velocity[mask_passers] = fv
-            del ps, vs, rp, rv, fp, fv
+            position[mask_passers] = passers_position_final
+            velocity[mask_passers] = passers_velocity_final
+            del passers_position_scaled, passers_velocity_scaled, passers_position_result, passers_velocity_result, passers_position_final, passers_velocity_final
 
         # 5. Výstup z potenciálu
-        dist_out = np.sqrt(position[:, 0] ** 2 + position[:, 1] ** 2 + position[:, 2] ** 2)
-        pot_out = 2 * mu / dist_out
-        v_sq_out = velocity[:, 0] ** 2 + velocity[:, 1] ** 2 + velocity[:, 2] ** 2
+        distance_out = np.sqrt(position[:, 0] ** 2 + position[:, 1] ** 2 + position[:, 2] ** 2)
+        pot_out = 2 * grav_param / distance_out
+        velocity_sq_out = velocity[:, 0] ** 2 + velocity[:, 1] ** 2 + velocity[:, 2] ** 2
 
-        sc_out = np.sqrt(
-            np.clip(1 - np.divide(pot_out, v_sq_out, out=np.zeros_like(pot_out), where=v_sq_out != 0), 0, 1))
-        v_final = velocity * sc_out[:, np.newaxis]
-        v_final[:, 0] += self.frameVelocity
+        scaling_factor_out = np.sqrt(
+            np.clip(1 - np.divide(pot_out, velocity_sq_out, out=np.zeros_like(pot_out), where=velocity_sq_out != 0), 0, 1))
+        velocity_final = velocity * scaling_factor_out[:, np.newaxis]
+        velocity_final[:, 0] += self.frameVelocity
 
         # 6. Histogram
-        v_norms = np.sqrt(v_final[:, 0] ** 2 + v_final[:, 1] ** 2 + v_final[:, 2] ** 2)
-        hist_part, _ = np.histogram(v_norms, bins=self.v_bins, density=False)
+        speed_final = np.sqrt(velocity_final[:, 0] ** 2 + velocity_final[:, 1] ** 2 + velocity_final[:, 2] ** 2)
+        hist_part, _ = np.histogram(speed_final, bins=self.v_bins, density=False)
 
-        del v_final, v_norms, position, velocity, p_hit
+        del velocity_final, speed_final, position, velocity, p_hit
         return {"hist": hist_part, "cf": crossing_fraction, "sf" : straight_fraction}
 
     def runSimulation(self):
