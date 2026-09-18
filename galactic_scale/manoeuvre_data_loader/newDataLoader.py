@@ -1,11 +1,7 @@
-from defaultPath import to_data as main_path
-import defaultPath
+
 import os
 import numpy as np
 import json
-import pandas as pd
-
-Mmax = 47 # 27/47
 
 def get_bin_centers(v_max, step):
     halfstep = step / 2
@@ -18,10 +14,13 @@ def list_immediate_folders(path):
     folders = [entry for entry in entries if os.path.isdir(os.path.join(path, entry))]
     return folders
 
-def load_one_folder(path):
-    list_velocities = get_bin_centers(defaultPath.vmax, defaultPath.delta)
+def load_one_folder(path, vmax, delta, N_bins_short, N_bins_long):
+    list_velocities = get_bin_centers(vmax, delta)
+    print(len(list_velocities), N_bins_short, N_bins_long)
+    if len(list_velocities) != N_bins_short:
+        raise Exception(f"The number of velocities is not equal to the number of bins ")
     N = len(list_velocities)
-    histogram = np.zeros((N,Mmax+1), dtype=np.float64)
+    histogram = np.zeros((N_bins_short, N_bins_long), dtype=np.float64)
     velocity_histograms = {}
     velocity_parameters = {}
     import pandas as pd
@@ -37,11 +36,11 @@ def load_one_folder(path):
     return {"histograms"  : histogram,
             "parameters" : velocity_parameters}
 
-def load_full_directory(path):
+def load_full_directory(path, vmax, delta, N_bins_short, N_bins_long):
     folders = list_immediate_folders(path)
     data = {}
     for folder in folders:
-        data[folder] = load_one_folder(os.path.join(path, folder))
+        data[folder] = load_one_folder(os.path.join(path, folder), vmax, delta, N_bins_short, N_bins_long)
     return data
 
 if __name__ == "__main__":

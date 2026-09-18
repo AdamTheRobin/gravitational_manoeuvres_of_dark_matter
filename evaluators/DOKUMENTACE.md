@@ -58,7 +58,7 @@ Tento modul slouží jako základní nástroj pro načítání a primární zpra
 
 ---
 
-## 2. `dataLoader.py`
+## 2. `../galactic_scale/manoeuvre_data_loader/dataLoader.py`
 
 Tento skript navazuje na `numericalConsistency.py`. Jeho úkolem je vzít surová data (histogramy a parametry) načtená pomocí `createAllSystemsHistogram` a transformovat je do finální podoby připravené pro analýzu a vizualizaci v noteboocích.
 
@@ -79,7 +79,7 @@ Tento skript navazuje na `numericalConsistency.py`. Jeho úkolem je vzít surov�
 
 4.  **Vytvoření finální datové struktury `data`:**
     *   Hlavním výstupem skriptu je globální proměnná `data`. Jedná se o slovník, kde klíče jsou názvy systémů ("O", "B", "A"...).
-    *   Pro každý systém obsahuje vnořený slovník s klíčovými datovými poli připravenými pro vizualizaci pomocí funkcí z `dataViewer.py` (`prepare_heatmap`, `prepare_scatter`).
+    * Pro každý systém obsahuje vnořený slovník s klíčovými datovými poli připravenými pro vizualizaci pomocí funkcí z `../galactic_scale/manoeuvre_data_loader/dataViewer.py` (`prepare_heatmap`, `prepare_scatter`).
     *   **Klíčové položky ve struktuře `data`:**
         *   `manoeuvre_vdf`: Matice VDF (Velocity Distribution Function) vypočítaná jako `histogram / delta`. `delta` je šířka rychlostního binu.
         *   `manoeuvre_vdf_LOG`: Logaritmická verze VDF.
@@ -99,7 +99,7 @@ Pokud je skript spuštěn přímo, zavolá funkci `show_data(data)` z modulu `da
 
 ## 3. `evaluation_kepler.ipynb`
 
-Tento Jupyter notebook představuje vrchol celé analýzy. Integruje data připravená v `dataLoader.py` s analytickými modely (např. hustota hvězd v Galaxii) a provádí finální výpočty, jejichž cílem je odhadnout celkový vliv interakcí temné hmoty na rychlostní distribuci hvězd.
+Tento Jupyter notebook představuje vrchol celé analýzy. Integruje data připravená v `../galactic_scale/manoeuvre_data_loader/dataLoader.py` s analytickými modely (např. hustota hvězd v Galaxii) a provádí finální výpočty, jejichž cílem je odhadnout celkový vliv interakcí temné hmoty na rychlostní distribuci hvězd.
 
 Notebook je rozdělen do několika buněk (`#%%`), které na sebe logicky navazují.
 
@@ -110,7 +110,7 @@ Notebook je rozdělen do několika buněk (`#%%`), které na sebe logicky navazu
 
 ### Buňka 2: Výpočet manévrovacích matic
 
-*   **Popis:** Zde se načítá globální proměnná `data` z `dataLoader.py`.
+* **Popis:** Zde se načítá globální proměnná `data` z `../galactic_scale/manoeuvre_data_loader/dataLoader.py`.
 *   Pro každý typ hvězdy se počítá **manévrovací matice** (`manoeuvre_matrix`). Je důležité si všimnout, že se zde nejedná o stejnou veličinu jako v `numericalConsistency.py`. Zde se počítá jako:
     ```python
     flow = data[key]["manoeuvre_vdf"]["data"] * np.array(data[key]["flow"]["data"]["y"])

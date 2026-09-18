@@ -8,7 +8,7 @@ import inspect
 import os
 import pickle
 
-DEFAULT_FILE = "./function_cache.pkl"
+DEFAULT_FILE = r"../shared_cache.pkl"
 
 
 def _load(file_path: str) -> dict:
@@ -26,7 +26,7 @@ def _save(file_path: str, cache_data: dict) -> None:
         pickle.dump(cache_data, file_handle)
 
 
-def cache_pickle(file_path: str = DEFAULT_FILE, name: str = None):
+def cache_function(file_path: str = DEFAULT_FILE, name: str = None):
     """
     Behavior when the decorated function is called:
       - same source code + same parameters -> returns the stored output, function is not called

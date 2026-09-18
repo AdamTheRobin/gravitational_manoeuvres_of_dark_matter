@@ -1,8 +1,8 @@
-from evaluators.dataViewer import show_data
+from manoeuvre_data_loader.dataViewer import show_data
 import newDataLoader
 import numpy as np
 import pandas as pd
-from dataViewer import StarViewer, prepare_scatter, prepare_heatmap
+from dataViewer import prepare_scatter, prepare_heatmap
 import defaultPath
 allSystems = newDataLoader.load_full_directory(defaultPath.to_data)
 delta = 20

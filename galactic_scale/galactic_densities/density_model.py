@@ -7,7 +7,7 @@ Sormani et al. (2022) analytic stellar density model + NFW halo.
 
 import numpy as np
 from scipy.integrate import quad
-
+from function_caching.caching import cache_function
 
 def rho_sormani(x, y, z):
     """Analytic stellar *mass* density [Msun/kpc^3]."""
@@ -61,6 +61,7 @@ def rho_sormani(x, y, z):
 
 def rho_spherical_sormani(r, n_theta=30, n_phi=60):
     """Spherically averaged rho*(r) [Msun/kpc^3]."""
+    scalar_input = np.ndim(r) == 0
     r = np.atleast_1d(r)
     theta = np.linspace(0, np.pi, n_theta)
     phi = np.linspace(0, 2*np.pi, n_phi)
@@ -74,9 +75,10 @@ def rho_spherical_sormani(r, n_theta=30, n_phi=60):
         Z = rr*np.outer(np.cos(theta), np.ones_like(phi))
         rho_vals = rho_sormani(X, Y, Z)
         rho_mean.append(np.sum(rho_vals * dOmega))
-    return np.array(rho_mean)
+    rho_mean = np.array(rho_mean)
+    return rho_mean[0] if scalar_input else rho_mean
 
-
+@cache_function()
 def NFW_density(r_kpc, rho0_kpc3, rs_kpc):
     return rho0_kpc3 / ((r_kpc/rs_kpc)*(1+r_kpc/rs_kpc)**2)
 
@@ -96,7 +98,7 @@ def safe_integrand(f):
         return 0.0
     return wrapped
 
-
+@cache_function()
 def compute_interaction_term(
     rho0_kpc3=0.566 * 1.78266192e-27 * 2.938e55 * 1e9,
     rs_kpc=14.46,
@@ -146,7 +148,7 @@ def compute_interaction_term(
         "rho_normalisation": rho_normalisation,
         "interaction": interaction,
         "Mtot": Mtot,
-        "interaction_exp": interaction_exp,
+        #"interaction_exp": interaction_exp,
         "radius_grid": radius_grid,
         "stellar_density": stellar_density,
     }
