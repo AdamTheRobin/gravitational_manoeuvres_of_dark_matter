@@ -22,9 +22,21 @@ def divide_by_short(histogram_dict: dict, parameters, param_key):
         histogram_dict[key] = histogram_dict[key] / per_row
 
 def multiply_by_scalar(histogram_dict: dict, scalar):
-    for key in histogram_dict.keys():
-        histogram_dict[key] = histogram_dict[key] * scalar
+    if not isinstance(scalar, dict):
+        for key in histogram_dict.keys():
+            histogram_dict[key] = histogram_dict[key] * scalar
+    else:
+        for key in histogram_dict.keys():
+            histogram_dict[key] = histogram_dict[key] * scalar[key]
 
 def divide_by_scalar(histogram_dict: dict, scalar):
     for key in histogram_dict.keys():
         histogram_dict[key] = histogram_dict[key] / scalar
+
+def sum_over_both_axes(histogram_dict):
+    sum_dictionary = {}
+    for key in histogram_dict.keys():
+        sum_dictionary[key] = {}
+        for axis in [0,1]:
+            sum_dictionary[key][axis] = np.sum(histogram_dict[key], axis=axis)
+    return sum_dictionary

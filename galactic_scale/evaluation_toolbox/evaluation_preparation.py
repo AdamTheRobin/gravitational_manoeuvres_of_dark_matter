@@ -5,7 +5,7 @@ import numpy as np
 from function_caching.caching import cache_function
 from manoeuvre_data_loader.newDataLoader import load_full_directory
 from manoeuvre_data_loader.data_integrity import check_data_integrity
-from evaluation_mode import path_to_data, v_max
+from evaluation_mode import path_to_data, v_max, CACHE
 from evaluation_toolbox.fluxPressure import flux_pressure
 from velocity_distributions import distributions_library
 from galactic_densities.density_model import compute_interaction_term
@@ -35,7 +35,7 @@ velocity_centers = np.array(integrity_dict["edges"][:-1]) + delta/2
 
 testing = True
 if testing:
-    cached_load_full_directory = cache_function()(load_full_directory)
+    cached_load_full_directory = cache_function(enabled=lambda: CACHE["evaluation_toolbox"]["load_full_directory"])(load_full_directory)
     all_stellar_systems = cached_load_full_directory(path_to_data, v_max, delta, N_bins_short, N_bins_long)
 else:
     all_stellar_systems = load_full_directory(path_to_data)

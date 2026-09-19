@@ -614,10 +614,7 @@ def daskKeplerCrossing(position_start_np, velocity_start_np, grav_param, box_hal
 def pickTheSolution(position, velocity, grav_param, box_half_length, passers, useDask=False):
     # eccentricity = keplerOrbit.keplerEccentricity(position, velocity, 1.)
 
-    if useDask:
-        positions, velocities, times = daskKeplerCrossing(position, velocity, 1, 1)
-    else:
-        positions, velocities, times = keplerCrossing(position, velocity, 1., 1.,)
+    positions, velocities, times = keplerCrossing(position, velocity, 1., 1.,)
 
     # comparison = keplerTools.compare_invariants(position, velocity, position_result, velocity_result, grav_param)
 

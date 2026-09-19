@@ -5,8 +5,14 @@
       <sourceFolder url="file://$MODULE_DIR$" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/galactic_scale" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/charming-cohen-d34f0a" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/determined-davinci-d6b251" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/inspiring-brown-e36e67" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/pensive-poincare-3ef408" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/sleepy-buck-b0d207" />
+      <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/sleepy-haslett-cad1d0" />
     </content>
-    <orderEntry type="jdk" jdkName="D:\GitHub\gravitational_manoeuvres_of_dark_matter\.venv" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="Python 3.14 (DaMaGE)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

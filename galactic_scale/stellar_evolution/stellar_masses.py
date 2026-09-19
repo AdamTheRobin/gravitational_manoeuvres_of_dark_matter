@@ -13,7 +13,7 @@ remnants = {
     'BH': (20, 100),      # https://en.wikipedia.org/wiki/Black_hole (5-100)
     'NS': (8, 20),        # https://en.wikipedia.org/wiki/Neutron_star (0.7-2.5)
     'WD': (1, 8),         # 0.17-1.4 (https://en.wikipedia.org/wiki/White_dwarf) peaked at 0.6-0.7
-        }
+    }
 
 stellar_masses = {"stars" : stars, "remnants" : remnants}
 stellar_keys = list((stars | remnants).keys())

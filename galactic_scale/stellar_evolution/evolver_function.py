@@ -1,10 +1,11 @@
 import numpy as np
 
-import sfr
-from imf import imf as IMF
-from stellar_lifetime import lifetime
-from evaluation_mode import galactic_time
-from stellar_masses import stellar_masses
+import stellar_evolution.sfr as sfr
+from stellar_evolution.imf import imf as IMF
+from stellar_evolution.stellar_lifetime import lifetime
+from evaluation_mode import galactic_time, CACHE
+from stellar_evolution.stellar_masses import stellar_masses
+import function_caching.caching as caching
 CSFR = lambda t: sfr.CSFR_DICTIONARY["exponential"](t)
 
 def SCHunnormed(m, t0):
@@ -26,9 +27,10 @@ def key_pairs(nested: dict) -> list[tuple]:
     """{k1: {k2: value, ...}, ...} -> [(k1, k2), ...]"""
     return [(k1, k2) for k1, inner in nested.items() for k2 in inner]
 
+@caching.cache_function(enabled=lambda: CACHE["stellar_evolution"]["evolve_stellars"])
 def evolve_stellars(stellar_dict, t_num: int = 1000, m_num: int = 1000):
     result = {}
-
+    mean_result = {}
     key_tuples = key_pairs(stellar_dict)
     t_vals = np.linspace(0.0, galactic_time, t_num + 1, endpoint=True, dtype=np.float64)
     t_centers = 0.5*(t_vals[:-1] + t_vals[1:])  # cell centres for the integrand
@@ -51,22 +53,8 @@ def evolve_stellars(stellar_dict, t_num: int = 1000, m_num: int = 1000):
         result[stellar_key] = { "time_evolution" : time_evolution,
                                 "mean_count" : mean_count,
                                 "mass_range": m_vals }
-
-        """
-        O 	 865729.0481649736
-        B 	 9.283973323558618
-        A 	 0.0047487079375624856
-        F 	 0.00026001885156657376
-        G 	 1.0260894000207959e-05
-        K 	 1.1940202907327128e-06
-        M 	 9.298227751588166e-08
-        BD 	 6.41945188296771e-08
-        BH 	 29.156959257931
-        NS 	 0.25066824050178826
-        WD 	 0.0037759928681194216
-        """
-
-    return result
+        mean_result[stellar_key] = mean_count
+    return result, mean_result
 
 
 # Type colours, approximating the "Color" column of thesis Table 3.2
@@ -104,6 +92,6 @@ def plot_nunit_pie(result):
 
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
-    result = evolve_stellars(stellar_masses)
+    result = evolve_stellars(stellar_masses, 10000, 10000)
     plot_nunit_pie(result)
     plt.show()

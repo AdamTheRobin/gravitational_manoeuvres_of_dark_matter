@@ -8,6 +8,7 @@ Sormani et al. (2022) analytic stellar density model + NFW halo.
 import numpy as np
 from scipy.integrate import quad
 from function_caching.caching import cache_function
+from evaluation_mode import CACHE
 
 def rho_sormani(x, y, z):
     """Analytic stellar *mass* density [Msun/kpc^3]."""
@@ -78,7 +79,7 @@ def rho_spherical_sormani(r, n_theta=30, n_phi=60):
     rho_mean = np.array(rho_mean)
     return rho_mean[0] if scalar_input else rho_mean
 
-@cache_function()
+@cache_function(enabled=lambda: CACHE["galactic_densities"]["NFW_density"])
 def NFW_density(r_kpc, rho0_kpc3, rs_kpc):
     return rho0_kpc3 / ((r_kpc/rs_kpc)*(1+r_kpc/rs_kpc)**2)
 
@@ -98,7 +99,7 @@ def safe_integrand(f):
         return 0.0
     return wrapped
 
-@cache_function()
+@cache_function(enabled=lambda: CACHE["galactic_densities"]["compute_interaction_term"])
 def compute_interaction_term(
     rho0_kpc3=0.566 * 1.78266192e-27 * 2.938e55 * 1e9,
     rs_kpc=14.46,
