@@ -5,8 +5,11 @@ import numpy as np
 from function_caching.caching import cache_function
 from manoeuvre_data_loader.newDataLoader import load_full_directory
 from manoeuvre_data_loader.data_integrity import check_data_integrity
-from evalutation_mode import path_to_data, v_max
-from fluxPressure import flux_pressure
+from evaluation_mode import path_to_data, v_max
+from evaluation_toolbox.fluxPressure import flux_pressure
+from velocity_distributions import distributions_library
+from galactic_densities.density_model import compute_interaction_term
+
 
 def prepare_data_from_parameters(allSystems, parameter_key):
     return {key: [allSystems[key]["parameters"][k][parameter_key] for k in allSystems[key]["parameters"].keys()] for key
@@ -17,28 +20,6 @@ def prepare_more_data_from_parameters(allSystems, parameter_keys):
     for key in parameter_keys:
         data[key] = prepare_data_from_parameters(allSystems, key)
     return data
-
-def multiply_by_short(histogram_dict: dict, parameters, param_key):
-    for key in all_stellar_systems.keys():
-        # histogram_dict[key] is (N_bins_short, N_bins_long); parameters[param_key][key] is
-        # one value per input-velocity row (N_bins_short,) -- reshape to a column vector
-        # so it broadcasts against axis 0 (rows), not the last axis (columns).
-        per_row = np.asarray(parameters[param_key][key], dtype=np.float64)[:, None]
-        histogram_dict[key] = histogram_dict[key] * per_row
-
-def divide_by_short(histogram_dict: dict, parameters, param_key):
-    for key in all_stellar_systems.keys():
-        per_row = np.asarray(parameters[param_key][key], dtype=np.float64)[:, None]
-        histogram_dict[key] = histogram_dict[key] / per_row
-
-def multiply_by_scalar(histogram_dict: dict, scalar):
-    for key in all_stellar_systems.keys():
-        histogram_dict[key] = histogram_dict[key] * scalar
-
-def divide_by_scalar(histogram_dict: dict, scalar):
-    for key in all_stellar_systems.keys():
-        histogram_dict[key] = histogram_dict[key] / scalar
-
 
 integrity_dict = check_data_integrity(path_to_data)
 if not integrity_dict["ok"]:
@@ -71,13 +52,15 @@ work_histograms = {}
 for key in all_stellar_systems.keys():
     work_histograms[key] = all_stellar_systems[key]["histograms"]
 
-### Normalisation
-divide_by_short(work_histograms, prep, "size")  # to normalise to 1
-divide_by_scalar(work_histograms, delta)                  # to make a density
+import velocity_distributions.distributions_library  as dl
+import evaluation_mode
+vdf_short = dl.get_histogram(evaluation_mode.velocity_distribution, delta, v_esc=v_max)[1]
+vdf_long = np.append(vdf_short, np.zeros(N_bins_long-N_bins_short))
 
-### Flux
-multiply_by_short(work_histograms, prep, "flow")
+if len(vdf_long) == len(velocity_centers):
+    print(f"Velocity distribution is ready and of type {evaluation_mode.velocity_distribution}")
 
+densities = compute_interaction_term()
+print("Densities ready")
 
-
-
+print("Evaluation preparation is complete")

@@ -23,7 +23,7 @@ The bachelor's thesis (2024) only described the Euler/Yoshida time-stepping simu
 | **Ch. 4 (Scale Transition)** | Manoeuvre flow `m`, manoeuvre matrix `M`, Δf(v) | **Partial** — `evaluators/` computes the ingredients, but no single script assembles the full matrix `M`, see [§5](#5-chapter-4--scale-transition-locality-to-galaxy) |
 | Ch. 5 (Physical Phenomena) | Direct-detection rate, mean inverse velocity η, EFT operators, core-cusp problem | **Partial** — η(v) plotting exists (`evaluators/etas/`), the EFT rate integral (Eq. 5.7-5.9) and the core-cusp discussion are not implemented in code | 
 | Appendix A (Software) | Tooling/environment used | Confirms Python 3.8–3.13, NumPy/SciPy/Pandas/Matplotlib, Dask, Mathematica, Numbat, and cluster access (LUMI via IT4Innovations/e-INFRA CZ) |
-| Appendix B (Supplementary Math) | Per-face mean perpendicular velocity, norm definitions | [`fluxPressure.py`](fluxPressure.py), [`evaluators/monteCarlo.py`](evaluators/monteCarlo.py) |
+| Appendix B (Supplementary Math) | Per-face mean perpendicular velocity, norm definitions | [`fluxPressure.py`](galactic_scale/evaluation_toolbox/fluxPressure.py), [`evaluators/monteCarlo.py`](evaluators/monteCarlo.py) |
 
 ---
 
@@ -60,10 +60,10 @@ edge_red = (u < c).argmax(axis=1)                                         # eq. 
 This is exactly the stochastic-axis / deterministic-sign scheme of Eq. (3.3): the entry face is picked with probability proportional to `|u_a|/‖u‖₁` (the L1-norm weighting derived in Eq. (2.9c)-(2.9e)), and the sign of the velocity component fixes which of the two faces on that axis (`σ`).
 
 **Flux `J(ṽ)` through the box, Eq. (2.15), and the supersonic/subsonic split (Fig. 2.2):**
-[`evaluators/fluxPressure.py:4`](fluxPressure.py), `flux_pressure(V, U=200)` — implements the piecewise `J(ṽ)` combining the trailing/leading/axial-face contributions from Appendix B (Eq. B.4, B.7, B.8).
+[`evaluators/fluxPressure.py:4`](galactic_scale/evaluation_toolbox/fluxPressure.py), `flux_pressure(V, U=200)` — implements the piecewise `J(ṽ)` combining the trailing/leading/axial-face contributions from Appendix B (Eq. B.4, B.7, B.8).
 [`evaluators/monteCarlo.py`](evaluators/monteCarlo.py) is a Monte Carlo cross-check of the same per-face mean perpendicular velocity (functions `moje_funkce_e`, `calculate_weights`, `analyze_face`) — i.e. the numerical verification of Appendix B.1 mentioned as part of the Mathematica/analytic cross-checking in Appendix A.
 
-The flow `Q*(v)`, Eq. (2.16), is `flow` in [`evaluators/numericalConsistency.py`](evaluators/numericalConsistency.py)/[`manoeuvre_data_loader/dataLoader.py`](manoeuvre_data_loader/dataLoader.py) (`flow = (2·boxSize)³/totalTime/activeSize` — the discrete area×flux estimate).
+The flow `Q*(v)`, Eq. (2.16), is `flow` in [`evaluators/numericalConsistency.py`](evaluators/numericalConsistency.py)/[`manoeuvre_data_loader/dataLoader.py`](galactic_scale/manoeuvre_data_loader/old/dataLoader.py) (`flow = (2·boxSize)³/totalTime/activeSize` — the discrete area×flux estimate).
 
 ### 3.2 The Kepler problem, hyperbola/box crossings (§2.3.1)
 
@@ -163,7 +163,7 @@ Same code as [§3.5 above](#35-stellar-number-evolution-25) — `evaluators/EXAC
 
 ### 5.1 Manoeuvre flow `m(vₒ|vᵢ)`, Eq. (3.21)/(4.5)
 
-`m* = 4L²·J(vᵢ)·ξ*(vₒ|vᵢ)` (for `vᵢ≠vₒ`) is the discretised quantity behind `manoeuvre_matrix` in [`evaluators/numericalConsistency.py`](evaluators/numericalConsistency.py) (`createHistogram(..., manoeuvre_matrix=True)`, computing `flow = (2·boxSize)³/totalTime/activeSize` then `histogram · flow`) and [`manoeuvre_data_loader/dataLoader.py`](manoeuvre_data_loader/dataLoader.py) (`manoeuvre_vdf = histogram/Δv`, aggregated across all stellar types into the global `data` dict). Both are documented at the function level in [`evaluators/DOKUMENTACE.md`](evaluators/DOKUMENTACE.md) — read that alongside this section, it is more precise about the exact array shapes.
+`m* = 4L²·J(vᵢ)·ξ*(vₒ|vᵢ)` (for `vᵢ≠vₒ`) is the discretised quantity behind `manoeuvre_matrix` in [`evaluators/numericalConsistency.py`](evaluators/numericalConsistency.py) (`createHistogram(..., manoeuvre_matrix=True)`, computing `flow = (2·boxSize)³/totalTime/activeSize` then `histogram · flow`) and [`manoeuvre_data_loader/dataLoader.py`](galactic_scale/manoeuvre_data_loader/old/dataLoader.py) (`manoeuvre_vdf = histogram/Δv`, aggregated across all stellar types into the global `data` dict). Both are documented at the function level in [`evaluators/DOKUMENTACE.md`](evaluators/DOKUMENTACE.md) — read that alongside this section, it is more precise about the exact array shapes.
 
 ### 5.2 Manoeuvre matrix `M(vᵢ,vₒ)`, Eq. (4.6)-(4.8)
 

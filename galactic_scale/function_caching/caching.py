@@ -8,7 +8,12 @@ import inspect
 import os
 import pickle
 
-DEFAULT_FILE = r"../shared_cache.pkl"
+# Anchored to galactic_scale/ (function_caching/ -> galactic_scale/), not to the current
+# working directory, so every entry point reads and writes the same cache file.
+DEFAULT_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "shared_cache.pkl",
+)
 
 
 def _load(file_path: str) -> dict:

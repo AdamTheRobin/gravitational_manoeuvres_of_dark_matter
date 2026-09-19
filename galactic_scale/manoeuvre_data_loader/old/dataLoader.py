@@ -9,7 +9,7 @@ delta = 20
 vmax = 540
 Nmax = 48 # 28/48
 Mmax = 27
-from fluxPressure import flux_pressure
+from evaluation_toolbox.fluxPressure import flux_pressure
 
 
 if True:

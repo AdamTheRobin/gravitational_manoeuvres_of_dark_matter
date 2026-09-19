@@ -4,7 +4,7 @@ Tento adresář obsahuje skripty a Jupyter notebooky pro vyhodnocování výsled
 
 ## Popis souborů
 
-* `../galactic_scale/manoeuvre_data_loader/dataLoader.py`: Načítá data ze simulací, zpracovává je a připravuje pro vizualizaci.
+* `../galactic_scale/manoeuvre_data_loader/old/dataLoader.py`: Načítá data ze simulací, zpracovává je a připravuje pro vizualizaci.
 * `../galactic_scale/manoeuvre_data_loader/dataViewer.py`: Obsahuje funkce pro vizualizaci dat.
 *   `evaluation_kepler.py`: Provádí specifické vyhodnocení pro Keplerův problém.
 *   `numericalConsistency.py`: Obsahuje funkce pro kontrolu numerické konzistence a výpočet manévrovacích matic.
@@ -26,7 +26,7 @@ Kde:
 *   `histogram`: Histogram rychlostí získaný ze simulace.
 *   `delta`: Šířka binu v histogramu (konstantní hodnota).
 
-Tento výpočet se provádí v `../galactic_scale/manoeuvre_data_loader/dataLoader.py`. `manoeuvre_vdf` tedy představuje hustotu pravděpodobnosti přechodu mezi rychlostmi.
+Tento výpočet se provádí v `../galactic_scale/manoeuvre_data_loader/old/dataLoader.py`. `manoeuvre_vdf` tedy představuje hustotu pravděpodobnosti přechodu mezi rychlostmi.
 
 ### 2. Tok (Flow)
 
@@ -41,7 +41,7 @@ Kde:
 *   `totalTime`: Celkový čas simulace.
 *   `activeSize`: Aktivní velikost simulace.
 
-Tento výpočet se provádí v `../galactic_scale/manoeuvre_data_loader/dataLoader.py` a `numericalConsistency.py`.
+Tento výpočet se provádí v `../galactic_scale/manoeuvre_data_loader/old/dataLoader.py` a `numericalConsistency.py`.
 
 ### 3. Manévrovací matice
 
