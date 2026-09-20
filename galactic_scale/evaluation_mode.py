@@ -7,11 +7,11 @@ path_to_data = os.path.normpath(
 
 v_max = 540
 velocity_distribution = "tMB"
-galactic_time = 13.68
+galactic_time = 13.6
 
 #### stellar_evolution_density
-time_bins_num = 10000
-mass_bins_num = 10000
+time_bins_num = 1000
+mass_bins_num = 1000
 
 #### function caching switches (function_caching.caching.cache_function), grouped by package
 CACHE = {

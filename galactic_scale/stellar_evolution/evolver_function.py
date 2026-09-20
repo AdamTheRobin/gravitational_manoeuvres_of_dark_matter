@@ -47,10 +47,11 @@ def evolve_stellars(stellar_dict, t_num: int = 1000, m_num: int = 1000):
         Z = (SCH_grid[-1]*dm).sum()
 
         SCH_grid /= Z
-        time_evolution = np.sum(SCH_grid,axis=1) # integrate over m
+        time_evolution = SCH_grid @ dm  # N(t)/N(T): integral over m (ends at 1 for the last time)
         mean_count = dt @ SCH_grid @ dm / galactic_time  # SCH_grid is already divided by Z above
         print(stellar_key, "\t", mean_count)
         result[stellar_key] = { "time_evolution" : time_evolution,
+                                "t_centers" : t_centers,
                                 "mean_count" : mean_count,
                                 "mass_range": m_vals }
         mean_result[stellar_key] = mean_count

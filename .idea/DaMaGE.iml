@@ -12,7 +12,7 @@
       <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/sleepy-buck-b0d207" />
       <excludeFolder url="file://$MODULE_DIR$/evaluation/.claude/worktrees/sleepy-haslett-cad1d0" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.14 (DaMaGE)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="D:\GitHub\gravitational_manoeuvres_of_dark_matter\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
