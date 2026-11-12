@@ -7,7 +7,7 @@ path_to_data = os.path.normpath(
 
 v_max = 540
 velocity_distribution = "tMB"
-galactic_time = 13.6
+galactic_time = 13.808   # T_MW [Gyr]; Hergt & Scott (2024), "Some Times in Standard Cosmology": t_0 = 13.808 Gyr
 
 #### stellar_evolution_density
 time_bins_num = 1000
@@ -17,14 +17,14 @@ mass_bins_num = 1000
 CACHE = {
     "stellar_evolution":
         {
-        "evolve_stellars": True
+        "evolve_stellars": False
         },
     "galactic_densities":
         {
-        "NFW_density": True,
-        "compute_interaction_term": True
+        "NFW_density": False,
+        "compute_interaction_term": False
         },
     "evaluation_toolbox": {
-        "load_full_directory": True
+        "load_full_directory": False
         },
 }

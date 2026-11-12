@@ -6,7 +6,7 @@ from stellar_evolution.stellar_lifetime import lifetime
 from evaluation_mode import galactic_time, CACHE
 from stellar_evolution.stellar_masses import stellar_masses
 import function_caching.caching as caching
-CSFR = lambda t: sfr.CSFR_DICTIONARY["exponential"](t)
+CSFR = sfr.cdf_exponential
 
 def SCHunnormed(m, t0):
     CSFR_now = CSFR(t0)
@@ -93,6 +93,6 @@ def plot_nunit_pie(result):
 
 if __name__ == "__main__":
     import matplotlib.pyplot as plt
-    result = evolve_stellars(stellar_masses, 10000, 10000)
+    result, mean_res = evolve_stellars(stellar_masses, 1000, 1000)
     plot_nunit_pie(result)
     plt.show()

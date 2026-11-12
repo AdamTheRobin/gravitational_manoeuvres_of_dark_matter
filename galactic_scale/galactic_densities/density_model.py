@@ -2,11 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 Milky Way stellar-dark matter interaction term.
-Sormani et al. (2022) analytic stellar density model + NFW halo.
+Sormani et al. (2022) analytic stellar density model + NFW halo (Navarro et al. 1996; parameters of Cirelli et al. 2024).
 """
 
 import numpy as np
-from scipy.integrate import quad
 from function_caching.caching import cache_function
 from evaluation_mode import CACHE
 
@@ -37,7 +36,7 @@ def rho_sormani(x, y, z):
     a_plus = np.sqrt(((x + p['c']*z)/p['xc'])**2 + (y/p['yc'])**2)
     a_minus = np.sqrt(((x - p['c']*z)/p['xc'])**2 + (y/p['yc'])**2)
     rho_bar1 = (
-        p['rho1'] * sech(a)
+        p['rho1'] * sech(a**p['m'])                         # Sormani et al. (2022), eq. (2)
         * (1 + p['alpha']*(np.exp(-a_plus**p['n']) + np.exp(-a_minus**p['n'])))
         * np.exp(-(r/p['rcut'])**2)
     )
@@ -60,100 +59,107 @@ def rho_sormani(x, y, z):
     return rho_bar1 + rho_bar2 + rho_bar3 + rho_disc
 
 
-def rho_spherical_sormani(r, n_theta=30, n_phi=60):
-    """Spherically averaged rho*(r) [Msun/kpc^3]."""
-    scalar_input = np.ndim(r) == 0
-    r = np.atleast_1d(r)
-    theta = np.linspace(0, np.pi, n_theta)
-    phi = np.linspace(0, 2*np.pi, n_phi)
-    sin_t = np.sin(theta)
-    dOmega = np.outer(sin_t, np.ones_like(phi))
-    dOmega /= np.sum(dOmega)
-    rho_mean = []
-    for rr in r:
-        X = rr*np.outer(sin_t, np.cos(phi))
-        Y = rr*np.outer(sin_t, np.sin(phi))
-        Z = rr*np.outer(np.cos(theta), np.ones_like(phi))
-        rho_vals = rho_sormani(X, Y, Z)
-        rho_mean.append(np.sum(rho_vals * dOmega))
-    rho_mean = np.array(rho_mean)
-    return rho_mean[0] if scalar_input else rho_mean
+def rho_spherical_sormani_gauss(radius, nodes_cos_theta=32, nodes_azimuth=32, disc_height_scale=10 * 0.151,
+                                density=rho_sormani):
+    """<rho_*>(r) [M_sun/kpc^3] for a scalar or an array of radii [kpc] (returns the same shape).
 
-@cache_function(enabled=lambda: CACHE["galactic_densities"]["NFW_density"])
-def NFW_density(r_kpc, rho0_kpc3, rs_kpc):
-    return rho0_kpc3 / ((r_kpc/rs_kpc)*(1+r_kpc/rs_kpc)**2)
+    nodes_cos_theta   : Gauss-Legendre nodes on each of the two mu-intervals
+    nodes_azimuth     : Gauss-Legendre nodes in phi on [0, pi/2]
+    disc_height_scale : [kpc] extent of the fine mu-interval, 10 z_d
+    density           : rho_*(x, y, z) [M_sun/kpc^3]; default rho_sormani
+    All radii at once: the density is evaluated on one array of shape (*shape(radius), 2 nodes_cos_theta, nodes_azimuth).
+    """
+    radius = np.asarray(radius, dtype=float)[..., None]                                  # (..., 1)
+
+    # Gauss-Legendre nodes and weights on [-1, 1]
+    legendre_nodes_mu, legendre_weights_mu = np.polynomial.legendre.leggauss(nodes_cos_theta)
+    legendre_nodes_phi, legendre_weights_phi = np.polynomial.legendre.leggauss(nodes_azimuth)
+    azimuth = 0.25 * np.pi * (legendre_nodes_phi + 1.0)                                  # nodes on [0, pi/2]
+    weights_azimuth = legendre_weights_phi / 2.0                                         # (2/pi) (pi/4) w; sum = 1
+
+    split = np.minimum(1.0, disc_height_scale / np.where(radius > 0, radius, np.inf))
+    cos_theta = np.concatenate([0.5 * split * (legendre_nodes_mu + 1.0),
+                                split + 0.5 * (1.0 - split) * (legendre_nodes_mu + 1.0)], axis=-1)
+    weights_cos_theta = np.concatenate([0.5 * split * legendre_weights_mu,
+                                        0.5 * (1.0 - split) * legendre_weights_mu], axis=-1)
+
+    cylindrical_radius = (radius * np.sqrt(1.0 - cos_theta**2))[..., None]              # R, (..., 2 n_mu, 1)
+    x = cylindrical_radius * np.cos(azimuth)                                             # (..., 2 n_mu, n_phi)
+    y = cylindrical_radius * np.sin(azimuth)
+    z = np.broadcast_to((radius * cos_theta)[..., None], x.shape)
+
+    values = np.nan_to_num(density(x, y, z), nan=0.0, posinf=0.0)                       # R = 0 singularity
+    averaged_density = np.einsum('...m,...mp,p->...', weights_cos_theta, values, weights_azimuth)
+    return float(averaged_density) if averaged_density.ndim == 0 else averaged_density
 
 
-def exponential(r, s):
-    return np.exp(-r/s)
+def radial_gauss_legendre(panel_edges, nodes_per_panel=48):
+    """Nodes r_i and weights w_i with  ∫ f(r) dr ≈ Σ_i w_i f(r_i)  over [panel_edges[0], panel_edges[-1]].
+    Gauss-Legendre in ln r on each panel (dr = r d ln r), so the nodes are dense where the density changes fast."""
+    legendre_nodes, legendre_weights = np.polynomial.legendre.leggauss(nodes_per_panel)
+    log_edges = np.log(np.asarray(panel_edges, dtype=float))
+    log_lower, log_upper = log_edges[:-1, None], log_edges[1:, None]                  # (panels, 1)
+    half_width = 0.5 * (log_upper - log_lower)
+    radius = np.exp(log_lower + half_width * (legendre_nodes + 1.0))                    # (panels, nodes)
+    weights = half_width * legendre_weights * radius
+    return radius.ravel(), weights.ravel()
 
-
-def safe_integrand(f):
-    def wrapped(x):
-        try:
-            val = f(x)
-            if np.isfinite(val):
-                return float(val)
-        except Exception:
-            pass
-        return 0.0
-    return wrapped
 
 @cache_function(enabled=lambda: CACHE["galactic_densities"]["compute_interaction_term"])
 def compute_interaction_term(
-    rho0_kpc3=0.566 * 1.78266192e-27 * 2.938e55 * 1e9,
-    rs_kpc=14.46,
-    Rvir_kpc=263.3,
-    s_exp=0.2,
-    r_min=0.001,
-    r_max=26.0,
-    r_norm_max=26.3,
+    nfw_scale_density=0.566 * 1.78266192e-27 * 2.938e55 * 1e9,   # rho_s [kg/kpc^3] = 0.566 GeV/cm^3 (Cirelli et al. 2024)
+    nfw_scale_radius=14.46,                                      # r_s [kpc] (Cirelli et al. 2024)
+    halo_radius=200.0,                                           # R_200 [kpc]: M(< 200 kpc) = 1e12 M_sun (Cirelli et al. 2024, eq. 2.13)
+    radius_min=0.001,                                            # [kpc] lower limit of the interaction integral
+    radius_max=26.0,                                             # [kpc] upper limit of the interaction integral
+    normalisation_radius_min=1e-5,                               # [kpc] lower limit of the stellar normalisation (mass below is < 1 M_sun)
+    normalisation_radius_max=26.3,                               # [kpc] upper limit of the stellar normalisation
+    panels_per_integral=16,                                      # geometric panels in r
+    nodes_per_panel=48,                                          # Gauss-Legendre nodes per panel
     density_grid_min=0.1,
     density_grid_points=1000,
 ):
-    """
-    Spočítá interakční člen mezi Sormani hvězdnou hustotou a NFW halem.
-    Vrací dict s rho_normalisation, interaction, Mtot, interaction_exp,
-    radius_grid a stellar_density (hustotní distribuce hvězd na radius_grid).
-    """
-    rho_normalisation = quad(lambda r: 4*np.pi*r**2*rho_spherical_sormani(r), 0, r_norm_max)[0]
+    def nfw_density(radius):
+        scaled_radius = radius / nfw_scale_radius
+        return nfw_scale_density / (scaled_radius * (1.0 + scaled_radius)**2)
 
-    def rho_sormani_normed_number(r, M_star_mean=1.0):
-        return rho_spherical_sormani(r) / (rho_normalisation * M_star_mean)
+    # stellar normalisation  ∫ 4 pi r^2 <rho_*> dr  [M_sun]
+    radius, weights = radial_gauss_legendre(
+        np.geomspace(normalisation_radius_min, normalisation_radius_max, panels_per_integral + 1), nodes_per_panel)
+    rho_normalisation = np.sum(weights * 4 * np.pi * radius**2 * rho_spherical_sormani_gauss(radius))
 
-    interaction_integrand = safe_integrand(
-        lambda r: 4*np.pi*r**2 *
-                  NFW_density(r, rho0_kpc3, rs_kpc) *
-                  rho_sormani_normed_number(r, M_star_mean=1.0)
-    )
-    interaction, _ = quad(interaction_integrand, r_min, r_max, epsabs=1e-6, epsrel=1e-4)
-    interaction *= 1e-9  # kg/kpc^3 -> kg/pc^3
+    def stellar_number_density(radius):
+        return rho_spherical_sormani_gauss(radius) / rho_normalisation
 
-    Mtot, _ = quad(lambda r: 4*np.pi*(r**2)*NFW_density(r, rho0_kpc3, rs_kpc), 0.01, Rvir_kpc)
-    interaction /= Mtot
+    # halo mass M(< R_200) [kg]
+    concentration = halo_radius / nfw_scale_radius
+    halo_mass = 4 * np.pi * nfw_scale_density * nfw_scale_radius**3 * (
+        np.log1p(concentration) - concentration / (1.0 + concentration))
 
-    exp_norm = quad(lambda x: 4*np.pi*x**2*exponential(x, s_exp), 0.01, 0.2, epsabs=1e-6, epsrel=1e-4)[0]
-    interaction_exponential = safe_integrand(
-        lambda r: 4*np.pi*r**2 *
-                  NFW_density(r, rho0_kpc3, rs_kpc) *
-                  exponential(r, s_exp) / exp_norm
-    )
-    interaction_exp, _ = quad(interaction_exponential, 0.001, 0.2, epsabs=1e-6, epsrel=1e-4)
-    interaction_exp /= Mtot
-    interaction_exp *= 1e-9
+    # interaction  ∫ 4 pi r^2 rho_NFW n_* dr / M_halo   [kpc^-3 -> pc^-3]
+    radius, weights = radial_gauss_legendre(
+        np.geomspace(radius_min, radius_max, panels_per_integral + 1), nodes_per_panel)
+    interaction = np.sum(weights * 4 * np.pi * radius**2 * nfw_density(radius) * stellar_number_density(radius))
+    interaction *= 1e-9 / halo_mass
 
-    radius_grid = np.logspace(np.log10(density_grid_min), np.log10(Rvir_kpc), density_grid_points)
-    stellar_density = rho_sormani_normed_number(radius_grid)
+    # stellar mass between r_norm and R_200 [M_sun]
+    radius, weights = radial_gauss_legendre(
+        np.geomspace(normalisation_radius_max, halo_radius, panels_per_integral + 1), nodes_per_panel)
+    outer_stellar_fraction = np.sum(
+        weights * 4 * np.pi * radius ** 2 * rho_spherical_sormani_gauss(radius)) / rho_normalisation
+    outer_stellar_mass = np.sum(weights * 4 * np.pi * radius**2 * rho_spherical_sormani_gauss(radius))
 
+    radius_grid = np.geomspace(density_grid_min, halo_radius, density_grid_points)
     return {
         "rho_normalisation": rho_normalisation,
         "interaction": interaction,
-        "Mtot": Mtot,
-        #"interaction_exp": interaction_exp,
+        "Mtot": halo_mass,
         "radius_grid": radius_grid,
-        "stellar_density": stellar_density,
+        "stellar_density": stellar_number_density(radius_grid),
+        "outer_stellar_mass" : outer_stellar_mass,
+        "outer_stellar_fraction": outer_stellar_fraction
     }
 
+
 if __name__ == "__main__":
-    res = compute_interaction_term()
-    print(res)
+    print(compute_interaction_term())

@@ -1,1 +1,6 @@
 simulation_results/*
+venv/
+writting
+.tmp.drivedownload
+.tmp.driveupload
+.vs

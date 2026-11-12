@@ -3,7 +3,7 @@
 
 PARAMS = {
     "tMB": {
-        "v0": 220.0,        # circular speed [km/s]  (SHM / IAU recommended)
+        "v0": 220.0,        # circular speed [km/s]
     },
     "alt": {
         "v0": 220.0,        # circular speed [km/s]

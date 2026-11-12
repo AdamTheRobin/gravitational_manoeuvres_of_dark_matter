@@ -3,6 +3,7 @@ import numpy as np
 import evaluation_mode
 import evaluation_toolbox as et
 import stellar_evolution
+from stellar_evolution.stellar_lifetime import turnoff_mass
 from evaluation_toolbox.evaluation_functions import *
 from evaluation_toolbox.evaluation_preparation import prep, work_histograms, delta, integrity_dict, vdf_long, vdf_short, N_bins_short, N_bins_long, densities
 from galactic_densities.density_model import compute_interaction_term
@@ -39,8 +40,9 @@ multiply_by_scalar(work_histograms, 3.40368e-41)
 print("Correct units applied")
 
 ### Effect over galactic time
-multiply_by_scalar(work_histograms, 365.25 * 24 * 3600)
-multiply_by_scalar(work_histograms, 1.e9)
+multiply_by_scalar(work_histograms, evaluation_mode.galactic_time)
+multiply_by_scalar(work_histograms, 365.25 * 24 * 3600) # Julian year, IAU Style Manual (Wilkins 1989), Sect. 5.15
+multiply_by_scalar(work_histograms, 1.e9)        # billions of years
 print(work_histograms)
 print("Galactic time done")
 
@@ -117,6 +119,11 @@ result_database = {
     "pertubation" : {
         "full": change_operator_full,
         "reduced": change_operator_reduced
+    },
+    "additional" : {
+        "turnoff_mass" : turnoff_mass,
+        "density_cut_error_mass" : densities["outer_stellar_mass"],
+        "density_cut_error_fraction" : densities["outer_stellar_fraction"]
     }
 }
 
