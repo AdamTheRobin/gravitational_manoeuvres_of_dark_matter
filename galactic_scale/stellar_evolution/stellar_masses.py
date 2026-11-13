@@ -4,7 +4,7 @@
 # M/BD boundary: hydrogen-burning limit 0.070-0.074 M_sun (Burrows et al. 2001, in Perryman 2011, Sect. 9.1.1)
 # BD lower limit: ~deuterium-burning limit (13 M_J = 0.012 M_sun; Perryman 2011 uses 10-78 M_J)
 stars = {
-        'O': (16, 100),
+        'O': (16, 150),
         'B': (2.1, 16),
         'A': (1.4, 2.1),
         'F': (1.04, 1.4),
@@ -17,7 +17,7 @@ stars = {
 # progenitor (initial) mass intervals of remnants [M_sun], single stars at solar metallicity
 # Heger et al. (2003), ApJ 591, 288, Sect. 3 & Tab. 1; EAA (Pulsars / ZZ Ceti entries)
 remnants = {
-    'BH': (20, 100),
+    'BH': (20, 150),
     'NS': (8, 20),
     'WD': (0.075, 8),        # lower limit irrelevant: stars below the turn-off have not died yet (Heaviside in SCH)
     }
