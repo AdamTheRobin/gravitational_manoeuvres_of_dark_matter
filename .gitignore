@@ -12,7 +12,6 @@ venv/
 # Data and caches (published on Zenodo, not in git)
 *.pkl
 *.pickle
-manoeuvring_results/
 simulation_results/
 results/
 

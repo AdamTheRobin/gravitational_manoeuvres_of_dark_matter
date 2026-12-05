@@ -1,0 +1,19 @@
+{
+    "size": 1000000000,
+    "boxSize": 3042782608.695653,
+    "frameVelocity": 200.0,
+    "mass": 2.744958e+31,
+    "radius": 45.0,
+    "startTime": "2026-04-21 06:04:54.256381",
+    "endTime": "2026-04-21 06:43:53.258469",
+    "distributionVelocity": 230,
+    "crossing_fraction": 0.0,
+    "straight_line_fraction": 0.0,
+    "stellarType": {
+        "mass": 2.744958e+31,
+        "radius": 45,
+        "name": "https://arxiv.org/pdf/2504.05885"
+    },
+    "v_max": 1000,
+    "v_step": 20
+}

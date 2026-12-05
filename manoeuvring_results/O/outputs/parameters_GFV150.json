@@ -1,0 +1,18 @@
+{
+    "size": 1000000000,
+    "boxSize": 11197440000.000002,
+    "frameVelocity": 200.0,
+    "mass": 1.1934599999999999e+32,
+    "radius": 7000000.0,
+    "startTime": "2026-04-14 03:24:53.967117",
+    "endTime": "2026-04-14 03:53:12.503795",
+    "distributionVelocity": 150,
+    "crossing_fraction": 9.688000000000001e-06,
+    "straight_line_fraction": 0.0,
+    "stellarType": {
+        "mass": 1.1934599999999999e+32,
+        "radius": 7000000.0
+    },
+    "v_max": 1000,
+    "v_step": 20
+}

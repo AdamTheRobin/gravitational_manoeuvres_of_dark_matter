@@ -1,0 +1,19 @@
+{
+    "size": 1000000000,
+    "boxSize": 401241600.00000006,
+    "frameVelocity": 200.0,
+    "mass": 4.2765649999999994e+30,
+    "radius": 1692600.0,
+    "startTime": "2026-04-16 05:50:36.066942",
+    "endTime": "2026-04-16 06:30:25.585418",
+    "distributionVelocity": 150,
+    "crossing_fraction": 7.329399999999999e-05,
+    "straight_line_fraction": 9.999999999999999e-10,
+    "stellarType": {
+        "mass": 4.2765649999999994e+30,
+        "radius": 1692600.0,
+        "name": "https://arxiv.org/pdf/1211.6055"
+    },
+    "v_max": 1000,
+    "v_step": 20
+}
