@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.vs/
+.DS_Store
+
+# Data and caches (published on Zenodo, not in git)
+*.pkl
+*.pickle
+manoeuvring_results/
+simulation_results/
+results/
+
+# Generated figures
+galactic_scale/result_plots/pdf/
+galactic_scale/result_plots/png/
+galactic_scale/result_plots/jpg/
+
+# Drive sync
+.tmp.drivedownload
+.tmp.driveupload
