@@ -79,20 +79,6 @@ Settings:
 - `galactic_densities/density_model.py`: dark matter and stellar density profiles
 - `velocity_distributions/distributions_params.py`: parameters of the velocity distributions
 
-## Tests
-
-```bash
-python tests/run_tests.py            # all tests, about a minute
-python tests/run_tests.py --quick    # without the Dask cluster run and the Yoshida simulation
-```
-
-Every part is run in its own process and every check prints PASS or FAIL; nothing is written into the
-repository. The tests cover the flux sampling (`Tools/`), conservation laws and boundary conditions of the
-analytic solver (energy, angular momentum, exit on the box face and the stellar surface), short runs of all
-three solvers, and the full evaluation and matrix export on synthetic data generated with `kepler_dask/`.
-If `manoeuvring_results/` is present, the evaluation is also run on the real data and the redistributed
-fraction (eq. 4.1) is compared with the paper.
-
 ## Numerical note
 
 `Ksolver.py` (in `kepler/` and `kepler_dask/`) uses `np.longdouble`. On x86-64 Linux this is 80-bit extended precision, on Apple Silicon it is float64, so results can differ in the last digits between platforms.
