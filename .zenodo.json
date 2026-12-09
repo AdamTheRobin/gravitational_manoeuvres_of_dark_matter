@@ -1,0 +1,21 @@
+{
+  "title": "Code for \"Gravitational manoeuvre of dark matter: a universal modification of the Galactic velocity distribution\"",
+  "upload_type": "software",
+  "description": "Simulation and evaluation code for the paper by A. Červenka and M. Matas. Three solvers of the scattering of dark matter on a single star (fourth-order Yoshida integrator, analytic Kepler solver, and its Dask-parallel production version), the Galactic integration that turns the single-star coefficients into the transition matrix of the dark-matter speed distribution, the scripts for Figs. 1-4 and a test suite.",
+  "creators": [
+    {
+      "name": "Červenka, Adam"
+    },
+    {
+      "name": "Matas, Marek"
+    }
+  ],
+  "access_right": "open",
+  "keywords": [
+    "dark matter",
+    "standard halo model",
+    "gravitational slingshot",
+    "velocity distribution",
+    "Milky Way"
+  ]
+}
