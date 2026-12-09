@@ -1,7 +1,7 @@
 # Gravitational manoeuvres of dark matter
 
 Code accompanying A. Červenka and M. Matas, *Gravitational manoeuvre of dark matter: a universal modification of the Galactic velocity distribution*.
-Data: Zenodo, DOI 10.5281/zenodo.PLACEHOLDER.
+Data: Zenodo, DOI [10.5281/zenodo.25026642](https://doi.org/10.5281/zenodo.25026642).
 
 The calculation has two stages:
 
